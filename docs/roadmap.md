@@ -11,7 +11,8 @@ Four kinds of numbers appear below. "Step 1" is a step of this roadmap.
 `docs/evidence/2026-11-05-workout-logbook.md`,
 `docs/evidence/2026-11-07-kh-finder.md` and
 `docs/evidence/2026-11-08-workout-tracker.md`. A fixed finding is cut, and its
-number is not used again.
+number is not used again. Findings 14, 15, 20, 29 and 35 to 38 moved to
+`changes/backlog/`, because the code shows them without a test run.
 
 ## Where we are
 
@@ -218,32 +219,6 @@ These come only from reading the skills. No test run has shown them. Watch
 for them in the next run, and don't change a skill for them until one does.
 Ordered worst first.
 
-### 14. Small changes skip the check
-
-When `design-change` finds nothing that matters, it says "say so in one line
-and carry on. There is nothing to record: no branch, no change file, no
-commit" (`design-change/SKILL.md:35`). But `build-change` needs a change
-file, and the model cannot start it on its own (`disable-model-invocation`).
-So "carry on" means a plain build in the same session: no fresh review, no
-`try-change`, and the commits go to `main`. Workflow step 1 sends every clear,
-small change this way. It also conflicts with "Then stop" (`:89-91`).
-
-Likelihood: high. Impact: medium to high.
-
-Evidence: none yet. In kh-finder, stopping before the build held, but only on
-the path with a change file.
-
-### 15. `upgrade-dependencies` ignores known vulnerabilities
-
-There is no `npm audit`, and nothing puts security fixes first. If the fix
-for a known vulnerability is a major version that turns the checks red, the
-skill reverts it and hands it to the backlog like any other upgrade
-(`upgrade-dependencies/SKILL.md:56-66`).
-
-Likelihood: high. Impact: high.
-
-Evidence: none yet.
-
 ### 17. Tests may reach real services
 
 `review-change/SKILL.md:38` runs throwaway tests, and does not say against
@@ -277,31 +252,6 @@ even when it adds an endpoint, an export or a personal-data field. Those are
 exactly the decisions about who can see what.
 
 Likelihood: medium. Impact: high.
-
-Evidence: none yet.
-
-### 35. Findings still open after the build are lost
-
-`review-change` sends findings that are not fixed to the backlog. When
-`build-change` runs it, what is still open after the second round only goes
-into the build's report (`build-change/SKILL.md:32,40`). `accept-change`
-sends only `## Could wait` to the backlog (`accept-change/SKILL.md:16`). Once
-the developer accepts the change, nothing holds those findings.
-
-Likelihood: medium. Impact: high.
-
-Evidence: none yet on this path. The logbook lost two save bugs the same way,
-before `review-change` sent its findings to the backlog.
-
-### 20. Upgrades install brand-new releases at once
-
-`upgrade-dependencies` installs the newest versions right away, and their
-install scripts run (`upgrade-dependencies/SKILL.md:35,54`). There is no
-minimum age for a release, and no look at new transitive dependencies or
-install scripts. A compromised release that came out yesterday runs on the
-developer's machine.
-
-Likelihood: low. Impact: high.
 
 Evidence: none yet.
 
@@ -406,17 +356,6 @@ Likelihood: high. Impact: low to medium.
 
 Evidence: none yet.
 
-### 36. `learn-from-sessions` never reads a session again
-
-The list of read sessions holds only their IDs
-(`learn-from-sessions/sessions.py:60-75`). A session still running in another
-terminal is marked as read, and so is one the developer later resumes. Its
-later turns are skipped on every run, and nobody notices.
-
-Likelihood: medium. Impact: low to medium.
-
-Evidence: none yet.
-
 ### 27. A new project means a long row of questions
 
 One decision at a time, with mock-ups (`design-change/SKILL.md:41`), means
@@ -437,18 +376,6 @@ Likelihood: medium. Impact: low.
 
 Evidence: none yet.
 
-### 29. Every failed try goes back to `discover-change`
-
-`build-change/SKILL.md:46` sends every failure back to `/discover-change`,
-even a plain bug. There, `discover-change/SKILL.md:34` writes a new change
-file and does not look for the one already on the branch. With two change
-files, `build-change` cannot pick "the only one there", and `accept-change`
-may delete one and leave the other to be merged into `main`.
-
-Likelihood: medium. Impact: low.
-
-Evidence: none yet.
-
 ### 30. The setup skill installs every preferred library
 
 The model may add TanStack Query and Mantine before anything needs them
@@ -456,31 +383,6 @@ The model may add TanStack Query and Mantine before anything needs them
 to earn its place.
 
 Likelihood: medium. Impact: low.
-
-Evidence: none yet.
-
-### 38. The skills hold several copies of the change file's format
-
-The format, and which skill writes which section, are in
-`discover-change/CHANGE_FORMAT.md` and `design-change/SKILL.md:63-74`,
-and partly in `review-change` and `accept-change`. The copies are needed,
-because each skill only sees its own directory. But they already disagree:
-the format says an empty section says "None.", and
-`design-change/SKILL.md:35` writes no change file at all (finding 14).
-
-Likelihood: medium. Impact: low.
-
-Evidence: none yet from a test run.
-
-### 37. `learn-from-sessions` needs the `sync.sh` install
-
-It finds the skills repository by following the link to its own directory
-(`learn-from-sessions/SKILL.md:13`). The `npx skills add` install, which
-`README.md` gives first, makes no link. Then there is no
-`docs/manifesto.md` and no `docs/evidence/`, and the skill does not say
-what to do.
-
-Likelihood: low. Impact: low.
 
 Evidence: none yet.
 
