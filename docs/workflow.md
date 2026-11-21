@@ -39,8 +39,10 @@ agent's.
    then runs both once more and fixes what they find then.
 6. **Report.** Show the developer only what is hard to undo and what is
    still open. What they settle goes into the change file, with what holds
-   it. The developer tries the change. If it does not solve their problem,
-   back to step 2.
+   it. Before trying the change, the developer can run `/human-review`:
+   from the code alone, it shows what the change seems to do, what is hard
+   to undo or surprising, and what to try. The developer tries the change.
+   If it does not solve their problem, back to step 2.
 7. **Accept** (`accept-change` skill), started by the developer once the
    change solves their problem. Checks that each decision that matters is
    held by something that outlives the change file. If the developer asks

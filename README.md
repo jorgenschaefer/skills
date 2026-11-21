@@ -54,6 +54,10 @@ that is not there, and what `sync.sh` does.
 - **`discover-change`**: find out what a change should do and why, before anything is designed
   or built, and write what was agreed into a change file.
 - **`git-commit-message`**: write a commit message that follows the repository's conventions.
+- **`human-review`**: write a local HTML page that shows the developer only what in a change
+  they should look at themselves: what it seems to do, what is hard to undo or surprising, and
+  what to try. It reads only the code, in a fresh context. **Typed**: start it with
+  `/human-review`, before you try a change.
 - **`learn-from-sessions`**: read a project's sessions since the last run, and propose what
   should change in the project or, as evidence, in these skills. **Typed**: it only runs when
   you type `/learn-from-sessions`, in the project's repository.
