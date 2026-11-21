@@ -51,7 +51,7 @@ A rule written in a file is a convention, and conventions break. For each rule, 
 - **A check that fails the build**, such as a test of allowed dependencies between modules. This is the default.
 - **The reviewer**, only where no check can hold the rule.
 
-If a check does not exist yet, write that in the file. The next change built against the file builds it.
+If a check does not exist yet, write that in the file. The first change that touches what the rule covers builds the check.
 
 ## Write it down
 

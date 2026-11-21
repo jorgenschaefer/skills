@@ -1,8 +1,9 @@
 # Architecture format
 
 docs/architecture.md in the project. It describes the target structure of the
-system: what each change is built towards. It is kept up to date, so it says
-what holds today, not how it came to be. Git history and the ADRs keep that.
+system: what each change is built towards. Parts of the target may not be
+built yet. It is kept up to date with the current target, without history.
+Git history and the ADRs keep that.
 
 The sections are the arc42 headings, in arc42 order. Leave out a section that
 has nothing to say. Don't write "None". Section 9, the decisions, is always
@@ -24,8 +25,9 @@ each expects.>
 boundary, in both directions.>
 
 ## 4. Solution strategy
-<The few basic choices the rest rests on, each with the quality goal it
-serves.>
+<How the basic choices fit together to reach the quality goals, in a few
+sentences. The choices themselves are ADRs: name their numbers, don't restate
+them.>
 
 ## 5. Building block view
 <The bounded contexts as top-level building blocks: what each is responsible
