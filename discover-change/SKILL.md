@@ -15,6 +15,8 @@ Match the depth to the request. A sharp request with one obvious approach needs 
 
 **Read the code the request touches**, and what the software already does about it. Many questions answer themselves there; don't ask the developer what the code can tell you.
 
+**Read docs/architecture.md, if the project has one.** It is the target the change is built towards. Use the words of its glossary. Suggest `/design-architecture` to the developer when the change affects the structure of the whole system: a new bounded context or a change in how contexts relate, a new outside system, a new kind of user, or a new quality goal. If the file does not exist, suggest creating it; if it does, updating it.
+
 **Find the real problem.** A request often names a solution. If it does, ask once what it is for, and what happened the last time it was missing. If the answer points to a different problem, say so. If it confirms the request, carry on: the developer's solution may well be the right one.
 
 **Understand the domain.** The software models something in the real world. Work out how that world works: who does what, what belongs to whom, which rules hold even without software. Ask about the unusual cases in that world that the developer may not have thought of, where they would change the approach. Where the code's model differs from the real world, point it out. Use the developer's words for things, and notice where the code uses a different word for the same thing.

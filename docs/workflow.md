@@ -72,6 +72,24 @@ completely new page is shown to the developer as a mock-up before it is
 built, even when there is nothing to ask. So "tell" has two forms: a line of
 text, or a picture.
 
+## The architecture
+
+A large system, built in many changes, needs a target that each change is
+built towards. The developer designs it with `design-architecture`, which
+they always start themselves. It uses iSAQB CPSA-F methods and
+domain-driven design, and writes `docs/architecture.md` in the project,
+with arc42 headings. The developer answers each design question first, and
+then sees the agent's answer and the difference, so they practise
+architecture work.
+
+When the file exists, `discover-change` and `design-change` read it and use
+its words, and `review-change` checks the code against it. Its rules are
+held by checks that fail the build where possible. When a change affects
+the structure of the whole system, such as a new bounded context, a new
+outside system, a new kind of user or a new quality goal, `discover-change`
+and `design-change` suggest creating or updating the file. A small app
+rarely needs one.
+
 ## The change file
 
 The change file holds what was agreed for one change, and is deleted when the
