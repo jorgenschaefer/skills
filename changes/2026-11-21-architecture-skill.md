@@ -43,6 +43,45 @@ Also considered:
 - The new skill also splits a large system into steps to build one after
   another.
 
+## Design
+What is costly to change here is the contract between the skills and the
+projects that use them. Once projects have an architecture file, every skill
+that reads it, and every project that holds one, depends on its path and its
+headings.
+
+- The skill is `design-architecture`, started only by the developer
+  (`disable-model-invocation: true`).
+- The file lives at `docs/architecture.md` in the project. Its sections are
+  the arc42 headings, in arc42 order. A section with nothing to say is left
+  out, not filled with "None". The format goes in a format document beside
+  the new skill. Only this skill writes the file, so only it needs the
+  format.
+- Each rule in the file names what holds it: a check that fails the build,
+  or "the reviewer" where no check can hold it. This mirrors "held by" in
+  `design-change`.
+- Decisions go to `docs/adr/` in the existing ADR format. The new skill gets
+  its own copy of `ADR_FORMAT.md`, because a skill only sees its own
+  directory.
+
+Note for the builder: `tests/no-dangling.sh` checks every backticked path in
+a skill against this repository. A backticked path to the architecture file
+inside a skill will fail it, so either write the path differently or teach
+the test to tell project paths apart.
+
+## Decisions that matter
+- Skill name `design-architecture`, started only by the developer - held by
+  the code (directory name and `disable-model-invocation`)
+- Path `docs/architecture.md` with arc42 headings in arc42 order, empty
+  sections left out - held by the code (the format document in
+  `design-architecture`, and the hooks in `discover-change`,
+  `design-change` and `review-change`)
+- Each rule in the file names what holds it: a check, or the reviewer - held
+  by the code (the format document)
+- On each design question the developer answers first, then the agent shows
+  its version - held by the code (the skill)
+- Architecture decisions go to `docs/adr/` in the existing ADR format - held
+  by the code (a copy of `ADR_FORMAT.md` in the new skill)
+
 ## Could wait
 - Splitting a large system or change into steps that can be built and tried
   one after another (drk-barmbek, observation 2) -> backlog
