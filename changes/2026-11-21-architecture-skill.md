@@ -72,15 +72,19 @@ the test to tell project paths apart.
 - Skill name `design-architecture`, started only by the developer - held by
   the code (directory name and `disable-model-invocation`)
 - Path `docs/architecture.md` with arc42 headings in arc42 order, empty
-  sections left out - held by the code (the format document in
+  sections left out, and section 9 always left out because the decisions
+  are in `docs/adr/` - held by the code (the format document in
   `design-architecture`, and the hooks in `discover-change`,
-  `design-change` and `review-change`)
+  `design-change`, `build-change` and `review-change`)
 - Each rule in the file names what holds it: a check, or the reviewer - held
   by the code (the format document)
 - On each design question the developer answers first, then the agent shows
   its version - held by the code (the skill)
 - Architecture decisions go to `docs/adr/` in the existing ADR format - held
   by the code (a copy of `ADR_FORMAT.md` in the new skill)
+- The architecture serves maintainability and the decisions that are hard
+  to undo; practising is a way of working, not its purpose - held by
+  `docs/workflow.md`
 
 ## Could wait
 - Splitting a large system or change into steps that can be built and tried

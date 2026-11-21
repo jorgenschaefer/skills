@@ -82,7 +82,12 @@ with arc42 headings. The developer answers each design question first, and
 then sees the agent's answer and the difference, so they practise
 architecture work.
 
-When the file exists, `discover-change` and `design-change` read it and use
+The architecture serves maintainability, and the decisions that are hard to
+undo. The practice is only a way of working inside the skill, not what it
+is for. It spends the developer's attention on purpose, and they can say
+"just propose" for any question they don't want to practise.
+
+When the file exists, `discover-change`, `design-change` and `build-change` read it and use
 its words, and `review-change` checks the code against it. Its rules are
 held by checks that fail the build where possible. When a change affects
 the structure of the whole system in a way the file does not describe,
