@@ -15,7 +15,8 @@ Talk German when the developer does. Use the German iSAQB terms where those are 
 ## Before you start
 
 1. **Read what is there**: docs/architecture.md if it exists, `docs/adr/`, the change files in `changes/`, and the code. If the file exists, ask what brought the developer here: which change or insight does not fit it?
-2. **Find the problem the system solves**, if no change file says it. If it is not clear yet, suggest `/discover-change` first.
+2. **Find the problem the system solves** and how its domain works in the real world, if no change file says it. Ask the developer, one or two questions at a time.
+3. **Ask what the developer wants to build first**, or next. It tells you how deep to design.
 
 ## Design
 
@@ -24,23 +25,23 @@ Go through the questions in the order iSAQB teaches, because each one rests on t
 1. **Quality goals and constraints.** The three to five quality goals that matter most, ranked, each with a scenario that makes it concrete. Constraints the team cannot change, such as the law, the budget or systems that must be used.
 2. **Context.** Who uses the system and which outside systems it talks to. What crosses the system's boundary, in both directions.
 3. **The domain model.** The bounded contexts, the language inside each, and how the contexts relate (the context map). Work from how the real world works, not from technology.
-4. **Building blocks and their interfaces.** The bounded contexts are the top-level building blocks. Which may depend on which, and what each offers the others.
-5. **Runtime.** How the building blocks work together in the few scenarios that matter most, such as the ones behind the quality goals.
-6. **Deployment.** What runs where.
-7. **Concepts across the system**, such as security, persistence, error handling and how parts talk to each other.
+4. **Solution strategy.** The few basic choices the rest rests on, such as the stack and the architecture style, each with the quality goal it serves.
+5. **Building blocks and their interfaces.** The bounded contexts are the top-level building blocks. Which may depend on which, and what each offers the others.
+6. **Runtime.** How the building blocks work together in the few scenarios that matter most, such as the ones behind the quality goals.
+7. **Deployment.** What runs where.
+8. **Concepts across the system**, such as security, persistence, error handling and how parts talk to each other.
 
 Go back to an earlier question when a later one shows it was wrong. In an update, start at the question the new insight touches.
 
-**Design only what the next steps need, and what would be costly to change later.** Leave the rest open and write it down as open. The developer will learn more by building.
+**Design only what the first steps need, and what would be costly to change later.** Leave the rest open and write it down as open. The developer will learn more by building.
 
 ## Each design question
 
 One question at a time:
 
 1. Ask the developer for their answer first. A rough one is fine. Say what the question is for, in a sentence.
-2. Then show your own answer. Compare the two: where they agree, where they differ, and which iSAQB concept or approach is behind the difference.
-3. Where there is a real choice, give options that differ in substance, simplest first, with what each would cost to undo, and say which you recommend.
-4. The developer decides.
+2. Then show your own answer. Compare the two: where they agree, where they differ, and which iSAQB concept or approach is behind the difference. Where there is a real choice, show it as options that differ in substance, simplest first, with what each would cost to undo; your answer is the one you recommend.
+3. The developer decides.
 
 When the developer says "just propose", skip step 1 for that question, or for the rest of the session if they say so.
 
@@ -55,12 +56,12 @@ If a check does not exist yet, write that in the file. The first change that tou
 
 ## Write it down
 
-Write docs/architecture.md in the format of `ARCHITECTURE_FORMAT.md`. Write each decision that the code will not show as an ADR in `docs/adr/`, in the format of `ADR_FORMAT.md`.
+Write docs/architecture.md in the format of `ARCHITECTURE_FORMAT.md`. The file describes the structure. A choice between real options, such as the stack, is an ADR in `docs/adr/`, in the format of `ADR_FORMAT.md`, and the file names its number.
 
 Show the developer what changed, and correct what they correct, until they say it is right.
 
-Then commit the file and the ADRs in a commit of their own. If you are on the default branch, create a branch for it first and tell the developer to merge it. If you are on another branch, ask whether the architecture belongs there.
+Then commit the file and the ADRs in a commit of their own. If the repository has no commits yet, make an empty commit on the default branch first. If you are on the default branch, create a branch for the architecture. If you are on another branch, ask whether the architecture belongs there.
 
 ## Then stop
 
-End with what the developer decided, one line each, and what is still open. Then tell them how to build the first step, or the next one, towards the architecture: `/discover-change` or `/design-change` on it.
+End with what the developer decided, one line each, and what is still open. Then tell them to merge the architecture's branch first, so the next change starts from a branch that has the file, and then to start the first step with `/discover-change`.
