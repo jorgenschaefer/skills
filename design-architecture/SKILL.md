@@ -43,7 +43,7 @@ One question at a time:
 2. Then show your own answer. Compare the two: where they agree, where they differ, and which iSAQB concept or approach is behind the difference. Where there is a real choice, show it as options that differ in substance, simplest first, with what each would cost to undo; your answer is the one you recommend.
 3. The developer decides.
 
-When the developer says "just propose", skip step 1 for that question, or for the rest of the session if they say so.
+Tell the developer at the start that they can say "just propose". When they do, skip step 1 for that question, or for the rest of the session if they say so.
 
 ## Rules that hold the architecture
 
@@ -52,16 +52,16 @@ A rule written in a file is a convention, and conventions break. For each rule, 
 - **A check that fails the build**, such as a test of allowed dependencies between modules. This is the default.
 - **The reviewer**, only where no check can hold the rule.
 
-If a check does not exist yet, write that in the file. The first change that touches what the rule covers builds the check.
+A check that does not exist yet is built by the first change that touches what the rule covers.
 
 ## Write it down
 
-Write docs/architecture.md in the format of `ARCHITECTURE_FORMAT.md`. The file describes the structure. A choice between real options, such as the stack, is an ADR in `docs/adr/`, in the format of `ADR_FORMAT.md`, and the file names its number.
+Write each decision into docs/architecture.md as soon as the developer makes it, so a session that ends early loses nothing. Use the format of `ARCHITECTURE_FORMAT.md`. The file describes the structure. A choice between real options, such as the stack, is an ADR in `docs/adr/`, in the format of `ADR_FORMAT.md`, and the file names its number.
 
-Show the developer what changed, and correct what they correct, until they say it is right.
+At the end, show the developer what changed, and correct what they correct, until they say it is right.
 
 Then commit the file and the ADRs in a commit of their own. If the repository has no commits yet, make an empty commit on the default branch first. If you are on the default branch, create a branch for the architecture. If you are on another branch, ask whether the architecture belongs there.
 
 ## Then stop
 
-End with what the developer decided, one line each, and what is still open. Then tell them to merge the architecture's branch first, so the next change starts from a branch that has the file, and then to start the first step with `/discover-change`.
+End with what the developer decided, one line each, and what is still open. If a change's skill suggested this run, tell them to go back to that skill, on the same branch. Otherwise tell them to merge the architecture's branch first, so the next change starts from a branch that has the file, and then to start the first step with `/discover-change`.

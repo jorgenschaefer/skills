@@ -85,9 +85,8 @@ architecture work.
 When the file exists, `discover-change` and `design-change` read it and use
 its words, and `review-change` checks the code against it. Its rules are
 held by checks that fail the build where possible. When a change affects
-the structure of the whole system, such as a new bounded context, a new
-outside system, a new kind of user or a new quality goal, `discover-change`
-and `design-change` suggest creating or updating the file. A small app
+the structure of the whole system in a way the file does not describe,
+`discover-change` and `design-change` suggest creating or updating it. A small app
 rarely needs one.
 
 ## The change file

@@ -60,7 +60,12 @@ Each rule the architecture sets, wherever it is written, ends with what holds
 it:
 
 ```markdown
-- <the rule> - held by <the check> | held by <the check>, not built yet | held by the reviewer
+- <the rule> - held by <the check> | held by the reviewer
 ```
 
-A check is the default. "The reviewer" is only for a rule no check can hold.
+A check is the default, even before it is built: the first change that touches
+what the rule covers builds it. "The reviewer" is only for a rule no check can
+hold.
+
+The headings stay as they are here. The content is in the language the
+developer talks.
