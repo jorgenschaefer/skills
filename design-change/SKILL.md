@@ -29,8 +29,9 @@ The colour of one button, wording and internal names are not hard to undo, even 
 
 1. **Read what was agreed**: the change file in `changes/`, if there is one, or else what the developer said.
 2. **Read `docs/adr/`.** If the change would break a recorded decision, that is a decision that matters.
-3. **Read the code the change touches**, to see what it already stores, sends and allows.
-4. **List the decisions that matter.** For each, name what it would cost to undo. If you cannot name a cost, it is not on the list. In a small change to an existing project the list is often empty.
+3. **Read docs/architecture.md, if the project has one.** It is the target the change is built towards; use its words. Design the change to fit it. If a rule there names a check that does not exist yet, and the change touches what the rule covers, the change builds the check: name it in the change file. Suggest `/design-architecture`, and pause the change until it has run, when the change affects the structure of the whole system in a way the file does not describe yet: a new bounded context or a change in how contexts relate, a new outside system, a new kind of user, or a new quality goal. If the file does not exist, suggest creating it; if it does, updating it.
+4. **Read the code the change touches**, to see what it already stores, sends and allows.
+5. **List the decisions that matter.** For each, name what it would cost to undo. If you cannot name a cost, it is not on the list. In a small change to an existing project the list is often empty.
 
 If the list is empty, say so in one line and carry on. There is nothing to record: no branch, no change file, no commit.
 
@@ -104,6 +105,6 @@ Earlier changes missed these. They are a start, not the limit, and not a list of
 - **When each thing the user works on starts and ends**, and who decides it.
 - **A direction in the Approach that is itself hard to undo**, such as "the app has to work offline". The developer already chose it, so tell it rather than ask, and record it and its reason in an ADR. How to achieve it is yours to design.
 - **What the other decisions rest on**, such as the stack. Tell it or ask about it first.
-- **A new project.** There is no code, so work from the change file. The stack is always on the list, and a design system if it has screens: ask about it with mock-ups of components, type, colours and spacing. If the repository has no commits yet, make an empty commit on the default branch before you create the change's branch, so the branch has something to be compared against.
+- **A new project.** There is no code, so work from the change file. The stack is always on the list, unless an ADR records it, and a design system if it has screens: ask about it with mock-ups of components, type, colours and spacing. If the repository has no commits yet, make an empty commit on the default branch before you create the change's branch, so the branch has something to be compared against.
 - **A completely new page in an existing app.** Show it as a mock-up before it is built, even when there is nothing to ask.
 - **Mock-ups of options.** Put them in the real page, with everything already on it: whether an option fits often depends on what is next to it.
