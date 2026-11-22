@@ -58,7 +58,13 @@ A check that does not exist yet is built by the first change that touches what t
 
 Write each decision into docs/architecture.md as soon as the developer makes it, so a session that ends early loses nothing. Use the format of `ARCHITECTURE_FORMAT.md`. The file describes the structure. A choice between real options, such as the stack, is an ADR in `docs/adr/`, in the format of `ADR_FORMAT.md`, and the file names its number.
 
-At the end, show the developer what changed, and correct what they correct, until they say it is right.
+## Review it
+
+When the design is done, have it reviewed in a fresh context: start a subagent with the text of `REVIEW.md` as its prompt. Give it the paths of docs/architecture.md, `docs/adr/` and `ARCHITECTURE_FORMAT.md`, the problem the system solves and the first step, in a few sentences each. Don't give it this conversation or your view of the design: it is there to see what a reader sees.
+
+Fix what is only form yourself. Put each finding about content to the developer, with what you recommend: the content is their decisions.
+
+Then show the developer what changed, and correct what they correct, until they say it is right.
 
 Then commit the file and the ADRs in a commit of their own. If the repository has no commits yet, make an empty commit on the default branch first. If you are on the default branch, create a branch for the architecture. If you are on another branch, ask whether the architecture belongs there.
 

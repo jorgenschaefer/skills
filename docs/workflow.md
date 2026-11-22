@@ -87,6 +87,10 @@ undo. The practice is only a way of working inside the skill, not what it
 is for. It spends the developer's attention on purpose, and they can say
 "just propose" for any question they don't want to practise.
 
+Before the developer sees the result, a reviewer in a fresh context checks
+the file: above all for detail that will go out of date as the code moves
+on, but also for gaps and against what iSAQB CPSA-F teaches.
+
 When the file exists, `discover-change`, `design-change` and `build-change` read it and use
 its words, and `review-change` checks the code against it. Its rules are
 held by checks that fail the build where possible. When a change affects

@@ -82,6 +82,9 @@ the test to tell project paths apart.
   its version - held by the code (the skill)
 - Architecture decisions go to `docs/adr/` in the existing ADR format - held
   by the code (a copy of `ADR_FORMAT.md` in the new skill)
+- The file is reviewed in a fresh context before the developer sees it:
+  first for detail that will go out of date, then for gaps, then against
+  iSAQB CPSA-F and DDD - held by the code (`REVIEW.md` in the new skill)
 - The architecture serves maintainability and the decisions that are hard
   to undo; practising is a way of working, not its purpose - held by
   `docs/workflow.md`
