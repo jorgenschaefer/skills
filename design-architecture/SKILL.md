@@ -1,14 +1,12 @@
 ---
 name: design-architecture
-description: Design the architecture of a software system with the developer, using iSAQB CPSA-F methods and domain-driven design - quality goals, context, bounded contexts, building blocks and their interfaces, runtime, deployment and concepts across the system - and write it to docs/architecture.md, which each later change is built towards. The developer answers each design question first, so they practise architecture work. Started by the developer with /design-architecture, to create the file or to update it.
+description: Design the architecture of a software system with the developer, using iSAQB CPSA-F methods and domain-driven design - quality goals, context, bounded contexts, building blocks and their interfaces, runtime, deployment and concepts across the system - and write it to docs/architecture.md, which each later change is built towards. Started by the developer with /design-architecture, to create the file or to update it.
 disable-model-invocation: true
 ---
 
 # Design the architecture
 
 A large system is built in many steps, over a long time. Each step needs a target to be built towards, or the steps drift apart. This skill designs that target with the developer and writes it to docs/architecture.md in the project. Later changes read the file, use its words and are checked against it.
-
-The developer also wants to learn architecture work. So they make each design move first, and you act as a partner who knows the iSAQB CPSA-F material well.
 
 Talk German when the developer does. Use the German iSAQB terms where those are the usual ones, such as Qualitätsziele, Kontextabgrenzung and Bausteinsicht.
 
@@ -39,11 +37,9 @@ Go back to an earlier question when a later one shows it was wrong. In an update
 
 One question at a time:
 
-1. Ask the developer for their answer first. A rough one is fine. Say what the question is for, in a sentence.
-2. Then show your own answer. Compare the two: where they agree, where they differ, and which iSAQB concept or approach is behind the difference. Where there is a real choice, show it as options that differ in substance, simplest first, with what each would cost to undo; your answer is the one you recommend.
+1. Say what the question is for, in a sentence, and propose your answer.
+2. Where there is a real choice, show it as options that differ in substance, simplest first, with what each would cost to undo, and say which you recommend.
 3. The developer decides.
-
-Tell the developer at the start that they can say "just propose". When they do, skip step 1 for that question, or for the rest of the session if they say so.
 
 ## Rules that hold the architecture
 

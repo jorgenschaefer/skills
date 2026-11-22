@@ -78,14 +78,8 @@ A large system, built in many changes, needs a target that each change is
 built towards. The developer designs it with `design-architecture`, which
 they always start themselves. It uses iSAQB CPSA-F methods and
 domain-driven design, and writes `docs/architecture.md` in the project,
-with arc42 headings. The developer answers each design question first, and
-then sees the agent's answer and the difference, so they practise
-architecture work.
-
-The architecture serves maintainability, and the decisions that are hard to
-undo. The practice is only a way of working inside the skill, not what it
-is for. It spends the developer's attention on purpose, and they can say
-"just propose" for any question they don't want to practise.
+with arc42 headings. The architecture serves maintainability, and the
+decisions that are hard to undo.
 
 Before the developer sees the result, a reviewer in a fresh context checks
 the file: above all for detail that will go out of date as the code moves

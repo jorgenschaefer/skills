@@ -50,8 +50,8 @@ that is not there, and what `sync.sh` does.
   start it with `/build-change` in a fresh session once the change is designed.
 - **`design-architecture`**: design the architecture of a large system with iSAQB CPSA-F
   methods and domain-driven design, and write it to docs/architecture.md, which later
-  changes are built towards and checked against. You answer each design question first, to
-  practise architecture work. **Typed**: start it with `/design-architecture`.
+  changes are built towards and checked against. **Typed**: start it with
+  `/design-architecture`.
 - **`design-change`**: design what in a change would be costly to change, tell the developer
   about each such decision and ask where there is a real choice, write them into the change
   file, and record in `docs/adr/` what the code does not show.
