@@ -15,7 +15,7 @@ new decision names the number it replaces. Do not add a status field.
 ```markdown
 # <N>. <The decision, as a statement>
 
-- **Why:** <the reason>
+- **Why:** <the reason, and the quality goal or constraint it serves, if any>
 - **Options:** <the others that were weighed, and why they lost>
 - **Cost to undo:** <what cannot be taken back>
 - **Decided:** <YYYY-MM-DD>, by <who>
