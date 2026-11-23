@@ -10,7 +10,8 @@ The developer has tried the change, and it solves their problem. Wrap it up so t
 
 The change is on its own branch. Its change file is in `changes/`. Read it.
 
-1. **Check what holds each decision.** The change file is about to be deleted. Each decision under `## Decisions that matter` names what holds it afterwards: the code, a test, structure, or an ADR in `docs/adr/`. Check that each is there and holds the decision. Add what is missing, and run the project's checks.
+1. **Check what holds each decision and need.** The change file is about to be deleted. Each decision under `## Decisions that matter` names what holds it afterwards: the code, a test, structure, or an ADR in `docs/adr/`. Check that each is there and holds the decision. Add what is missing, and run the project's checks.
+   Then read `## Problem` and `## Approach` for needs the change does not meet, such as a later goal the architecture must serve. Ask the developer where each goes: docs/architecture.md, an ADR, or the backlog. Wait for the answer: once the file is deleted, the need is gone.
 2. **Put what could wait on the backlog** with `/backlog`, one item each.
 3. **Delete the change file and its mock-ups** in `changes/`, and commit.
 
