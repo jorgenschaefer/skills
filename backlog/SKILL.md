@@ -30,7 +30,7 @@ value: L
 1. **Read the code the item touches.**
 2. **Look for an item it overlaps.** Where one exists, add the new finding to that item instead of writing a new one, and propose its sizes again.
 3. **Propose effort and value**, each with a one-line reason, and wait for the user's answer before you write the file. The reason for the value names the goal it serves. The sizes decide what gets built next, so the user sets them.
-4. **Commit that file alone.**
+4. **Commit the item on its own.** Items that come at once go in one commit.
 
 ## Picking the next item
 
