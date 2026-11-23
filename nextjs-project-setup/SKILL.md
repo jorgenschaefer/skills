@@ -43,7 +43,7 @@ Run `npx @biomejs/biome init`, so the `$schema` matches the installed version, t
 ```json
 {
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "files": { "includes": ["**", "!changes", "!public", "!**/*.svg"] },
+  "files": { "includes": ["**", "!changes", "!public", "!**/*.svg", "!**/*.md"] },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2 },
   "linter": {
     "enabled": true,
