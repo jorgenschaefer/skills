@@ -34,10 +34,12 @@ Read the code around the change too: its callers, the other side of a contract, 
 
 Leave out every section that has nothing in it. If nothing is hard to undo or surprising, say so in one line under the summary. Leave out style, taste, and anything a revert would undo.
 
-Use a graph only where it shows one item more clearly than text. Examples are the database schema before and after with the changes marked, who sends what to whom, and the steps the user takes.
+Use a graph only where it shows one item more clearly than text. Examples are the tables the item is about, before and after, with the changes marked; who sends what to whom; and the steps the user takes. Keep it small enough to read without zooming: a few boxes, every line labelled in words, and no notation the reader has to know, such as crow's feet.
 
 ## The page
 
 Write one HTML file outside the repository, in the system's temporary directory, named after the repository and the branch. Don't commit it. Link each file and line as `vscode://file/<absolute path>:<line>`, so a click opens it in the editor. Draw graphs with inline SVG, or with Mermaid loaded from a CDN at a fixed version.
+
+If the page has a graph, take a screenshot of it in a headless browser and look at it. Redraw any graph whose lines cross or whose text is too small to read. Make sure each caption describes what the graph really shows.
 
 Then tell the developer the path to the page, and nothing else: the page is the report.
