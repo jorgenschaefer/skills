@@ -41,6 +41,8 @@ One question at a time:
 2. Where there is a real choice, show it as options that differ in substance, simplest first, with what each would cost to undo, and say which you recommend.
 3. The developer decides.
 
+An answer can seem to follow from earlier decisions, such as a rule. If it would be costly to undo, still put it to the developer: that it follows is your judgement, and the developer may know more.
+
 ## Rules that hold the architecture
 
 A rule written in a file is a convention, and conventions break. For each rule, such as "the dispatch context does not read the fleet context's data", name what holds it:
