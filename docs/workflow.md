@@ -17,7 +17,8 @@ agent's.
    three approaches, the simplest first. Ask instead of assuming. Stop when
    the developer has a direction. Designs nothing. Creates a branch for the
    change, unless the developer wants it on the current one, and writes the
-   change file on it.
+   change file on it. A reviewer in a fresh context checks the change file
+   before the developer sees it.
 3. **Design** (`design-change` skill). Design what in this change is costly to
    change: how the user moves through the task, the design system, the data,
    and in a new project the stack. Ask the developer where there is a real
