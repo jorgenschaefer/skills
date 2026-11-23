@@ -12,7 +12,7 @@ The developer's attention is the scarce resource. Build the change, then find wh
 
 The change file is in `changes/`: the one the developer names, or the only one there. Read it, the mock-ups and ADRs it links, and what it says could wait. The decisions under `## Decisions that matter` were made with the developer. Build them as written, with the tests and the structure they name.
 
-If the project has docs/architecture.md, read it too. Build towards it, in its words, and keep to its rules.
+If the project has docs/architecture.md, read it too. Build towards it, in its words, and keep to its rules. Where the change should depart from it, ask the developer before you build it: either the build changes, or the architecture does.
 
 Build on the branch the change file was committed on.
 
