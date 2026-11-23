@@ -1,6 +1,6 @@
 ---
 name: nextjs-project-setup
-description: Set up a new TypeScript / Next.js project the way this developer sets them up - Node, Biome, Vitest, the check command, the preferred libraries and the login - or bring an existing one in line. Use when creating a Next.js app, starting a TypeScript web project in an empty repository, or when a change or a part of one sets up a project that has no code yet.
+description: Set up a new TypeScript / Next.js project the way this developer sets them up - Node, Biome, Vitest, the check command, the preferred libraries, the database and the login - or bring an existing one in line. Use when creating a Next.js app, starting a TypeScript web project in an empty repository, or when a change or a part of one sets up a project that has no code yet.
 ---
 
 # Set up a Next.js project
@@ -20,6 +20,7 @@ Prefer these over alternatives that do the same job:
 - **Next.js**, with the App Router;
 - **Zod** for every input from outside;
 - **TanStack Query** (`@tanstack/react-query`) for data the client fetches;
+- **Drizzle** with `pg` for PostgreSQL, below;
 - **Mantine** for the UI.
 
 Where the project uses Mantine, set up PostCSS the way Mantine's Next.js guide does, with `postcss-preset-mantine` and `postcss-simple-vars`, and take icons from `@tabler/icons-react`.
@@ -63,6 +64,33 @@ Run `npx @biomejs/biome init`, so the `$schema` matches the installed version, t
 
 Vitest runs the tests.
 
+## Database
+
+PostgreSQL, through Drizzle (`drizzle-orm`, `pg`, and `drizzle-kit` as a dev dependency). The schema is TypeScript, so `tsc` sees every change to it, and Drizzle can express locks, partial indexes and CHECK constraints without raw SQL. Its migrations are plain SQL, and the app applies them itself when it starts.
+
+The templates are in `db/` next to this file. Copy `db.ts`, `migrations.ts` and `schema.test.ts` into `src/db/`, next to the tables in `src/db/schema.ts`, and `instrumentation.ts` into `src/`. `schema.test.ts` fails when `schema.ts` and the migrations disagree; Drizzle does not check this itself. If the project's architecture gives each part its own `schema.ts`, import them all in the test and in `drizzle.config.ts`.
+
+`drizzle.config.ts`:
+
+```ts
+import { defineConfig } from "drizzle-kit";
+import { CASING } from "./src/db/db";
+
+export default defineConfig({
+  dialect: "postgresql",
+  schema: "./src/db/schema.ts",
+  out: "./src/db/migrations",
+  casing: CASING,
+  dbCredentials: { url: process.env.DATABASE_URL ?? "" },
+});
+```
+
+Tell agents how to change a table, in `CLAUDE.md`:
+
+```markdown
+To change a table, change `src/db/schema.ts`, then run `npm run db:generate -- <name>`. Triggers and functions go into a custom migration (`npx drizzle-kit generate --custom --name <name>`). `src/db/schema.test.ts` fails when the schema and the migrations disagree. Drizzle applies only migrations newer than the last one applied: when main has a newer migration than your branch, generate your branch's migration again after merging main. A function that must run inside a transaction takes `Transaction` from `src/db/db.ts`, not `Db`.
+```
+
 ## Scripts
 
 `package.json` has at least these:
@@ -72,11 +100,12 @@ Vitest runs the tests.
   "check": "tsc --noEmit && biome check && vitest run",
   "test": "vitest run",
   "lint": "biome check",
-  "format": "biome check --write"
+  "format": "biome check --write",
+  "db:generate": "f() { drizzle-kit generate --name \"${1:?give the migration a name}\"; }; f"
 }
 ```
 
-`npm run check` runs every test, the type check and Biome, and exits non-zero on any failure. `npm run format` also organizes the imports.
+`npm run check` runs every test, the type check and Biome, and exits non-zero on any failure. `npm run format` also organizes the imports. `npm run db:generate` refuses to run without a name, so no migration gets a random one.
 
 Declare it in `CLAUDE.md`, so agents find it:
 
