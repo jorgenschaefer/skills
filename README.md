@@ -42,8 +42,9 @@ that is not there, and what `sync.sh` does.
 ## Available skills
 
 - **`accept-change`**: wrap up a change the developer has tried and accepted: check that each
-  decision that matters is held by something, backlog what could wait, and delete the change
-  file. **Typed**: start it with `/accept-change` once the change solves your problem.
+  decision that matters is held by something, update `docs/product.md`, backlog what could
+  wait, and delete the change file. **Typed**: start it with `/accept-change` once the change
+  solves your problem.
 - **`backlog`**: add to, extend or pick from the project's backlog in `changes/backlog/`.
 - **`build-change`**: build a change from its change file, check it with a fresh review and a
   user stand-in, fix what they find, and report only what needs the developer. **Typed**:

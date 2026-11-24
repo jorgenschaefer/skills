@@ -46,10 +46,10 @@ agent's.
    If it does not solve their problem, back to step 2.
 7. **Accept** (`accept-change` skill), started by the developer once the
    change solves their problem. Checks that each decision that matters is
-   held by something that outlives the change file. If the developer asks
-   for a different behaviour here, it goes into the change file, and the
-   build starts again in a fresh session. What could wait goes to
-   the backlog, and the change file and its mock-ups are deleted and
+   held by something that outlives the change file, and updates
+   `docs/product.md`. If the developer asks for a different behaviour here,
+   it goes into the change file, and the build starts again in a fresh
+   session. What could wait goes to the backlog, and the change file and its mock-ups are deleted and
    committed. The developer merges the branch. Merge without squashing: the
    change file and mock-ups are kept only in the branch's history.
 
@@ -92,6 +92,16 @@ held by checks that fail the build where possible. When a change affects
 the structure of the whole system in a way the file does not describe,
 `discover-change` and `design-change` suggest creating or updating it. A small app
 rarely needs one.
+
+## The product file
+
+`docs/product.md` says what the software does today: who uses it, the
+journeys they take, the domain's rules they rely on, and the domain's words.
+Every project has one, small or large. Each agent arrives knowing nothing
+about the project, and the change files are deleted, so this is where what was
+learned about the domain stays. Every skill that works on a change reads it.
+`accept-change` updates it, and `design-architecture` writes the words in it.
+Its format is in `accept-change/PRODUCT_FORMAT.md`.
 
 ## The change file
 

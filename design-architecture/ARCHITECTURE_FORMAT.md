@@ -50,11 +50,11 @@ concept that applies across the system.>
 
 ## 11. Risks and technical debt
 <What could go wrong, and what is still open.>
-
-## 12. Glossary
-<The domain's words, per bounded context where they differ. Code and people
-use these words.>
 ```
+
+Section 12, the glossary, is left out too: the domain's words are in
+docs/product.md, in the format of `PRODUCT_FORMAT.md`. The architecture uses
+them.
 
 Each rule the architecture sets, wherever it is written, ends with what holds
 it:

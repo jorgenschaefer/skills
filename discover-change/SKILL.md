@@ -15,7 +15,9 @@ Match the depth to the request. A sharp request with one obvious approach needs 
 
 **Read the code the request touches**, and what the software already does about it. Many questions answer themselves there; don't ask the developer what the code can tell you.
 
-**Read docs/architecture.md, if the project has one.** It is the target the change is built towards. Use the words of its glossary. Suggest `/design-architecture`, and pause the change until it has run, when the change affects the structure of the whole system in a way the file does not describe yet: a new bounded context or a change in how contexts relate, a new outside system, a new kind of user, or a new quality goal. If the file does not exist, suggest creating it; if it does, updating it.
+**Read docs/product.md, if the project has one.** It says who uses the software, for what, and in which words. Use its words. Say which journeys, rules and words the change would add, change or remove.
+
+**Read docs/architecture.md, if the project has one.** It is the target the change is built towards. Suggest `/design-architecture`, and pause the change until it has run, when the change affects the structure of the whole system in a way the file does not describe yet: a new bounded context or a change in how contexts relate, a new outside system, a new kind of user, or a new quality goal. If the file does not exist, suggest creating it; if it does, updating it.
 
 **Find the real problem.** A request often names a solution. If it does, ask once what it is for, and what happened the last time it was missing. If the answer points to a different problem, say so. If it confirms the request, carry on: the developer's solution may well be the right one.
 

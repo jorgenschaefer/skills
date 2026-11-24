@@ -34,7 +34,7 @@ Check what is there against what iSAQB CPSA-F and domain-driven design teach. Do
 - **The views fit together.** The runtime view uses only blocks from the building block view. The deployment view places every block. The concepts contradict no view.
 - **Decisions.** Each ADR names the options it weighed and why this one won. ADRs and file agree.
 - **Risks.** What is uncertain is named as a risk, not quietly decided.
-- **Format.** The file follows `ARCHITECTURE_FORMAT.md`. Every rule names what holds it. Each glossary word means the same everywhere.
+- **Format.** The file follows `ARCHITECTURE_FORMAT.md`. Every rule names what holds it. It uses the words of docs/product.md, each with the same meaning.
 
 This is a start, not the limit. Report anything else that would mislead someone who builds towards this file.
 
