@@ -36,7 +36,7 @@ Where a suspicion would be serious if true, confirm it with a throwaway test: ru
 
 ## Report
 
-Report only findings that matter. A long list of small things gets ignored, and buries the findings that matter with it. Leave out style and taste.
+Report every bug and every way someone can see or do more than they should, however many: whoever fixes them sees only what you report. Under Future changes, report only what matters: a long list of small things gets ignored, and buries the findings that matter with it. Leave out style and taste.
 
 Most serious first, under Bugs, Security, Future changes and Decisions. For each finding:
 
@@ -55,7 +55,11 @@ These are where the serious bugs were found before. They are a start, not the li
 
 - **Each outside dependency fails**: the database, the network, another service. What does the code answer, and does the client retry or give up?
 - **Each contract between two parts**, such as client and server. Read both sides together. Does data that the old version stored or queued still parse?
-- **Security code under parallel and hostile use**: two requests at the same moment, many requests, a request made to do harm.
+- **Security code under parallel and hostile use**: two requests at the same moment, many requests, a request made to do harm. And every way in to what it guards: a limit on guessing at the login also has to hold where the password is changed.
+- **What a library does by default**, such as a query library cancelling the fetch that is running when another starts, or a live connection that stops reconnecting after one failure. Read what the code leaves to the default.
+- **State on the screen across renders, unmounts and tabs**: a form reset before the fresh data arrives, state carried over from the previous item, a panel that unmounts and loses what was typed, two tabs writing the same storage.
+- **The same thing sent twice, or old data sent as new**: a double tap, a retry, a queued action sent again, a timer that resends the last value it had.
+- **Anything written before the code has decided what happened**, such as a history entry for an outcome that a later check changes.
 - **Anything that can lose data**, such as what the user entered, above all without anyone noticing.
 - **Decisions nobody agreed to about how the user moves through the task**, such as when something the user works on starts and ends.
 - **A fix that makes an existing rule firmer**, such as a unique index, a constraint or stricter validation. Unless a change file or an ADR shows that the rule was agreed, ask the developer about the rule itself, not only about the fix.

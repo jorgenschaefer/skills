@@ -53,3 +53,4 @@ A start, not the limit.
 
 - **A fixed bug that broke something under `## Decisions that matter`.** Show it in the report in one line, although it is fixed: the developer will want to try that part themselves.
 - **A cheap question that needs the developer's knowledge of the domain.** Ask it, and say that it is cheap.
+- **A change too large for one reviewer to read closely**, such as the first part of a new system. Run one `/review-change` per area at the same time, such as the server's domain logic, its HTTP layer and the client. Tell each which area is its own, and to read the others only where they meet it.
