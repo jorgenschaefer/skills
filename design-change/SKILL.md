@@ -102,7 +102,9 @@ Earlier changes missed these. They are a start, not the limit, and not a list of
 - **How access ends, and where data stays afterwards**, such as on a phone.
 - **Where each secret lives**, in development as well as in production. A key pasted into the chat has leaked.
 - **How often a paid service is called.**
-- **When each thing the user works on starts and ends**, and who decides it.
+- **When each thing the user works on starts and ends**, who decides it, and what happens to what arrives after the end.
+- **Several people or devices acting on the same thing**: two screens editing the same record, a double tap or a retry doing an action twice, reports from a phone that arrive late or out of order. Which one counts, and what the record shows afterwards.
+- **What a status shown to the user promises**, such as "connected" or "saved". Users act on it.
 - **A direction in the Approach that is itself hard to undo**, such as "the app has to work offline". The developer already chose it, so tell it rather than ask, and record it and its reason in an ADR. How to achieve it is yours to design.
 - **What the other decisions rest on**, such as the stack. Tell it or ask about it first.
 - **A new project.** There is no code, so work from the change file. The stack is always on the list, unless an ADR records it, and a design system if it has screens: ask about it with mock-ups of components, type, colours and spacing. If the repository has no commits yet, make an empty commit on the default branch before you create the change's branch, so the branch has something to be compared against.
