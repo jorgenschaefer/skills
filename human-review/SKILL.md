@@ -24,8 +24,9 @@ Read the code around the change too: its callers, the other side of a contract, 
 
 1. **What the change seems to do.** A few sentences, from the code alone, in the words of the domain. Say what is different for the user, not which files changed. For a whole repository, say what the software does.
 2. **What is hard to undo or surprising**, given that summary. For each item, say what it is and what follows from it, and link to the lines. Look for:
-   - changes to stored data, wire formats and APIs: the schema, migrations, what is sent to or accepted from other systems;
-   - who can see or do what;
+   - every new or changed table, column, constraint and migration, and what is sent to or accepted from other systems: APIs and wire formats;
+   - every change to who can see or do what, and code that slips past what holds such a rule, such as a page outside the login check;
+   - code that crosses a boundary between parts of the domain: one part reading or writing another's data, or depending on a part it did not depend on before;
    - end-to-end tests that were changed or deleted: behaviour someone relied on has changed;
    - surprising side effects: what the code does beyond what the summary says;
    - anything else that is hard to undo. A decision is hard to undo when, after the software has been in use for a while, undoing it takes more than a revert. Examples are anything sent or published, money or contracts, what much else is built on, and how the user moves through the task.

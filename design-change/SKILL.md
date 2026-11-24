@@ -11,11 +11,12 @@ The developer's attention is the scarce resource. Spend it only on decisions tha
 
 ## What is hard to undo
 
-Reverting a commit removes the code. It does not take back what the software did while it ran. A decision is hard to undo when, after the software has been in use for a while, undoing it takes more than a revert. Ask what would be left behind:
+Reverting a commit removes the code. It does not take back what the software did while it ran. A decision is hard to undo when, after the software has been in use for a while, undoing it takes more than a revert. Judge it as the software will be after a while in use, not as it is today. A new table costs a revert today; once it holds real data, it costs a migration. Ask what would be left behind:
 
-- **Data that was stored**: where it lives and what shape it has. Once real data is there, changing either takes a migration that has to decide what the old data means, such as which user gets the web address that was stored on the company.
-- **Things that were sent or published**: an API, a wire format, emails, webhooks, URLs people saved. Others now rely on them.
-- **Information that leaked**: who can see or do what. Leaked information cannot be unleaked.
+- **Data that was stored**: where it lives and what shape it has. That is every new or changed table, column and constraint, even in a small change. Once real data is there, changing either takes a migration that has to decide what the old data means, such as which user gets the web address that was stored on the company.
+- **Things that were sent or published**: every new or changed API endpoint, wire format, email, webhook, or URL people save. Others now rely on them.
+- **Information that leaked**: every change to who can see or do what, and to the code that holds that rule. Leaked information cannot be unleaked.
+- **Where one part of the domain ends and another begins**: which part owns which data, and what one part may ask of another. Soon much of the code depends on it.
 - **Trust that was lost**: the user relied on something, and it broke or changed under them.
 - **Money or contracts**: a paid service, a licence, a vendor that is hard to leave.
 - **Things much else is built on**: the tech stack and its versions, the deployment infrastructure, the design system, a pattern that gets copied across the code. Undoing one means changing everything built on it.
