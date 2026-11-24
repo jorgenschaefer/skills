@@ -12,6 +12,7 @@ Imagine you are about to design this change, with only this file to go on. What 
 
 - **Contradictions.** Two statements that cannot both hold, in the file or against the architecture and the ADRs.
 - **Gaps.** What software of this kind usually has to handle, and the file does not mention: who may see what, how things are deleted, what happens when something fails, the unusual cases of the domain.
+- **The journeys.** Does the user get from the problem's real example to what they need, by the journeys in the file? Does the change touch a journey, of this user or another, that the file does not list? Does a journey describe screens or fields, which are not decided yet?
 - **The scope.** Does what the file asks for first solve the problem? Is something that the first part needs listed as could wait, or something that could wait listed as needed now?
 - **Settled without a reason.** A statement written as decided, with no reason in the file and nothing that holds it. It may be an idea that was never agreed.
 

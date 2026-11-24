@@ -14,10 +14,12 @@ agent's.
    step 3. An unclear or larger one goes to step 2.
 2. **Discover** (`discover-change` skill). Find the real problem behind
    the request and how the domain works in the real world. Propose at least
-   three approaches, the simplest first. Ask instead of assuming. Stop when
-   the developer has a direction. Designs nothing. Creates a branch for the
-   change, unless the developer wants it on the current one, and writes the
-   change file on it. A reviewer in a fresh context checks the change file
+   three approaches, the simplest first. Ask instead of assuming. When the
+   developer has a direction, work out with them the journeys it adds,
+   changes or removes: who does what, and what they have at the end, without
+   screens or data. Designs nothing of how the software does it. Creates a
+   branch for the change, unless the developer wants it on the current one,
+   and writes the change file on it. A reviewer in a fresh context checks the change file
    before the developer sees it.
 3. **Design** (`design-change` skill). Design what in this change is costly to
    change: how the user moves through the task, the design system, the data,
@@ -55,11 +57,13 @@ agent's.
 
 ## How discover-change and design-change are split
 
-- **`discover-change` finds out.** What are we solving, how does the real
-  world work, and roughly which way do we go? It designs nothing.
-- **`design-change` designs what is costly to change, and the builder the
-  rest.** The line runs between costly and cheap to change, not between look,
-  interaction and data:
+- **`discover-change` finds out what and why.** What are we solving, how
+  does the real world work, which way do we go, and which journeys does the
+  user take? The journeys are talked through with the developer before
+  anything is designed. It designs nothing of how the software does it.
+- **`design-change` designs the how: what is costly to change, within the
+  agreed journeys. The builder designs the rest.** The line runs between
+  costly and cheap to change, not between look, interaction and data:
 
 | | Costly to change: `design-change` | Cheap to change: builder |
 |---|---|---|
@@ -100,7 +104,8 @@ journeys they take, the domain's rules they rely on, and the domain's words.
 Every project has one, small or large. Each agent arrives knowing nothing
 about the project, and the change files are deleted, so this is where what was
 learned about the domain stays. Every skill that works on a change reads it.
-`accept-change` updates it, and `design-architecture` writes the words in it.
+`accept-change` updates it, and takes the journeys from the change file.
+`design-architecture` writes the words in it.
 Its format is in `accept-change/PRODUCT_FORMAT.md`.
 
 ## The change file

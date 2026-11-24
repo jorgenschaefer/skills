@@ -7,7 +7,7 @@ description: Design what in a change would be costly to change - how the user mo
 
 The developer's attention is the scarce resource. Spend it only on decisions that would be hard to undo. Make every other decision yourself, and don't mention it.
 
-`/discover-change` found the problem and a general direction. It designed nothing. This skill designs whatever in the change is costly to change, whether interaction, look or data. The builder designs the rest.
+`/discover-change` found the problem, a general direction and the journeys: what the user does. It designed nothing of how the software does it. This skill designs whatever in the change is costly to change, whether interaction, look or data. The builder designs the rest.
 
 ## What is hard to undo
 
@@ -28,7 +28,7 @@ The colour of one button, wording and internal names are not hard to undo, even 
 
 ## Before you ask
 
-1. **Read what was agreed**: the change file in `changes/`, if there is one, or else what the developer said.
+1. **Read what was agreed**: the change file in `changes/`, if there is one, or else what the developer said. Its journeys were agreed with the developer. Design within them; changing one is a decision that matters.
 2. **Read `docs/adr/`.** If the change would break a recorded decision, that is a decision that matters.
    **Read docs/product.md, if the project has one**, and use its words. Changing or removing a journey or a rule there is a decision that matters: users rely on it.
 3. **Read docs/architecture.md, if the project has one.** It is the target the change is built towards; use its words. Design the change to fit it. If a rule there names a check that does not exist yet, and the change touches what the rule covers, the change builds the check: name it in the change file. Suggest `/design-architecture`, and pause the change until it has run, when the change affects the structure of the whole system in a way the file does not describe yet: a new bounded context or a change in how contexts relate, a new outside system, a new kind of user, or a new quality goal. If the file does not exist, suggest creating it; if it does, updating it.
@@ -72,7 +72,7 @@ system, the data. Links to the mock-ups.>
 - <the decision> - held by <the code | a test of what | structure: what | docs/adr/NNNN-<slug>.md>
 ```
 
-List every decision you told or asked, not only the ones you asked. Before there is code, the change file is their only record. If the change skipped `/discover-change` and has no change file, create one, `changes/YYYY-MM-DD-<slug>.md`, with a title, `## Problem` in a sentence or two from what the developer said, and these two sections.
+List every decision you told or asked, not only the ones you asked. Before there is code, the change file is their only record. If the change skipped `/discover-change` and has no change file, create one, `changes/YYYY-MM-DD-<slug>.md`, with a title, `## Problem` in a sentence or two from what the developer said, `## Journeys` if the change adds or changes one, in the format of docs/product.md, and these two sections.
 
 The change file is deleted when the change is done, so each decision also needs something that holds it afterwards:
 

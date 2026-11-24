@@ -12,7 +12,7 @@ The change is on its own branch. Its change file is in `changes/`. Read it.
 
 1. **Check what holds each decision and need.** The change file is about to be deleted. Each decision under `## Decisions that matter` names what holds it afterwards: the code, a test, structure, or an ADR in `docs/adr/`. Check that each is there and holds the decision. Add what is missing, and run the project's checks.
    Then read `## Problem` and `## Approach` for needs the change does not meet, such as a later goal the architecture must serve. Ask the developer where each goes: docs/architecture.md, an ADR, or the backlog. Wait for the answer: once the file is deleted, the need is gone.
-2. **Update docs/product.md**, in the format of `PRODUCT_FORMAT.md`: the users, journeys, rules and words the change added, changed or removed. Create the file if the project has none. Show the developer what changed in it.
+2. **Update docs/product.md**, in the format of `PRODUCT_FORMAT.md`: the users, journeys, rules and words the change added, changed or removed. Take the journeys from the change file's `## Journeys`, and check them against what was built; where the two differ, write what was built and tell the developer. Create the file if the project has none. Show the developer what changed in it.
 3. **Put what could wait on the backlog** with `/backlog`, one item each.
 4. **Delete the change file and its mock-ups** in `changes/`, and commit.
 

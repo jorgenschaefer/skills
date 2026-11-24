@@ -13,6 +13,11 @@ it is read later as a rule. Git history keeps it.
 ## Approach
 <The general direction chosen. Also considered: <the others, one line each>.>
 
+## Journeys
+### <The journey, in the user's words> (new | changed | removed)
+<Who does it, in a few steps, and what they have at the end. For a changed
+one: which steps change, and how.>
+
 ## Design
 <What is costly to change: how the user moves through the task, the design
 system, the data. Links to the mock-ups in changes/.>
@@ -24,7 +29,11 @@ system, the data. Links to the mock-ups in changes/.>
 - <item> -> backlog
 ```
 
-`discover-change` writes Problem, Approach and Could wait. `design-change`
+`discover-change` writes Problem, Approach, Journeys and Could wait. `design-change`
 adds Design and Decisions that matter: every decision it told or asked, each
 with what holds it after the change file is gone. An empty section says
 "None."
+
+Journeys use the words and the level of docs/product.md: the task and what
+the user has at the end, the way it goes when nothing fails, without screens
+or fields. `accept-change` moves them into docs/product.md.

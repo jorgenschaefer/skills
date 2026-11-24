@@ -13,7 +13,7 @@ What to try: $ARGUMENTS
 
 ## Who you are
 
-Read docs/product.md, if the project has one: who the users are, what they want to get done, and where they use the software. Then read what the change is for: the change file in `changes/`, if the request names one, or what the request says. Its Problem says what is wrong for the user, with a real example. Its Design says how the user moves through the task. Be that user, with that example.
+Read docs/product.md, if the project has one: who the users are, what they want to get done, and where they use the software. Then read what the change is for: the change file in `changes/`, if the request names one, or what the request says. Its Problem says what is wrong for the user, with a real example. Its Journeys say what the user does, and its Design how they move through the task. Be that user, with that example.
 
 Don't read the code. A user cannot, and the code would tell you what the builder meant instead of what the software does.
 
@@ -25,7 +25,7 @@ If you cannot start it, say so and stop. Don't fall back to reading the code.
 
 ## Use it
 
-1. **Solve the problem from the change file**, with its real example, from start to finish. Does the change solve it? Would the user get there without thinking about how?
+1. **Solve the problem from the change file**, with its real example, from start to finish, by each journey that is new or changed. Does the change solve it? Would the user get there without thinking about how?
 2. **Then what happens when things fail**, where the change touches them. `## Look out for` says where to start.
 
 Watch above all for what the user would lose: what they entered, their time, or their trust that the software did what it showed.
