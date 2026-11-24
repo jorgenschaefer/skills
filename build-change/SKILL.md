@@ -22,6 +22,8 @@ Build on the branch the change file was committed on.
 
 Build the smallest thing that does the job, in the domain's words, with the project's checks green.
 
+If the project has journey tests, add or change the test of each journey the change adds or changes in docs/product.md. Run all journey tests once the build is done, and again after the fixes in step 4. They are slow, so don't run them on every check.
+
 ## 3. Review and try it
 
 Run both. Each runs in a fresh context, and they find different things: one reads the code, the other uses the software.

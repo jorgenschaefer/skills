@@ -67,8 +67,8 @@ that is not there, and what `sync.sh` does.
   should change in the project or, as evidence, in these skills. **Typed**: it only runs when
   you type `/learn-from-sessions`, in the project's repository.
 - **`nextjs-project-setup`**: set up a TypeScript / Next.js project the way this developer
-  sets them up, including the database and the login, with templates for Drizzle and tested
-  templates for three kinds of users.
+  sets them up, including the database, the login and the journey tests, with templates for
+  Drizzle and tested templates for three kinds of users.
 - **`propose`**: sharpen an idea of any kind with a partner who is on your side but critical,
   until a paragraph or two says the whole idea. **Typed**: start it with `/propose` and the
   idea.

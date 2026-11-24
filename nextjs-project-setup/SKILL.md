@@ -1,6 +1,6 @@
 ---
 name: nextjs-project-setup
-description: Set up a new TypeScript / Next.js project the way this developer sets them up - Node, Biome, Vitest, the check command, the preferred libraries, the database and the login - or bring an existing one in line. Use when creating a Next.js app, starting a TypeScript web project in an empty repository, or when a change or a part of one sets up a project that has no code yet.
+description: Set up a new TypeScript / Next.js project the way this developer sets them up - Node, Biome, Vitest, Playwright, the check command, the preferred libraries, the database and the login - or bring an existing one in line. Use when creating a Next.js app, starting a TypeScript web project in an empty repository, or when a change or a part of one sets up a project that has no code yet.
 ---
 
 # Set up a Next.js project
@@ -64,6 +64,28 @@ Run `npx @biomejs/biome init`, so the `$schema` matches the installed version, t
 
 Vitest runs the tests.
 
+Playwright (`@playwright/test`) runs the journey tests: one test per journey in docs/product.md, in `e2e/<journey>.e2e.ts`, named as the journey is named there. Each runs the journey in a real browser, the way it goes when nothing fails, and checks what the user sees at the end. They find what the fast check cannot see, such as a page that fails at run time, and a change that breaks a journey it did not mean to touch. They are slow, so they are not part of `npm run check`.
+
+`playwright.config.ts`:
+
+```ts
+import { defineConfig, devices } from "@playwright/test";
+
+export default defineConfig({
+  testDir: "e2e",
+  testMatch: "**/*.e2e.ts",
+  use: { baseURL: "http://localhost:3100" },
+  projects: [{ name: "phone", use: { ...devices["Pixel 7"] } }],
+  webServer: {
+    command: "npm run build && npm run start -- --port 3100",
+    url: "http://localhost:3100",
+    env: { DATABASE_URL: process.env.E2E_DATABASE_URL ?? "" },
+  },
+});
+```
+
+The app runs as a production build, on its own port, with a database of its own in `E2E_DATABASE_URL`, so the tests leave the developer's data alone. Each test makes the data it needs. Use the device the users in docs/product.md use. The `.e2e.ts` ending keeps Vitest from running these files.
+
 ## Database
 
 PostgreSQL, through Drizzle (`drizzle-orm`, `pg`, and `drizzle-kit` as a dev dependency). The schema is TypeScript, so `tsc` sees every change to it, and Drizzle can express locks, partial indexes and CHECK constraints without raw SQL. Its migrations are plain SQL, and the app applies them itself when it starts.
@@ -99,6 +121,7 @@ To change a table, change `src/db/schema.ts`, then run `npm run db:generate -- <
 {
   "check": "tsc --noEmit && biome check && vitest run",
   "test": "vitest run",
+  "test:e2e": "playwright test",
   "lint": "biome check",
   "format": "biome check --write",
   "db:generate": "f() { drizzle-kit generate --name \"${1:?give the migration a name}\"; }; f"
@@ -111,6 +134,7 @@ Declare it in `CLAUDE.md`, so agents find it:
 
 ```markdown
 Fast check: `npm run check`
+Journey tests: `npm run test:e2e` (slow; needs `E2E_DATABASE_URL`)
 ```
 
 Run `npm run check` once the setup is done. It passes on the empty app.
