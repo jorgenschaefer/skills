@@ -16,11 +16,11 @@ agent's.
    the request and how the domain works in the real world. Propose at least
    three approaches, the simplest first. Ask instead of assuming. When the
    developer has a direction, work out with them the journeys it adds,
-   changes or removes: who does what, and what they have at the end, without
+   changes or removes: who does what, and what they see at the end, without
    screens or data. Designs nothing of how the software does it. Creates a
    branch for the change, unless the developer wants it on the current one,
-   and writes the change file on it. A reviewer in a fresh context checks the change file
-   before the developer sees it.
+   and writes the change file on it. A reviewer in a fresh context checks
+   the change file before the developer sees it.
 3. **Design** (`design-change` skill). Design what in this change is costly to
    change: how the user moves through the task, the design system, the data,
    and in a new project the stack. Ask the developer where there is a real

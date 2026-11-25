@@ -15,7 +15,7 @@ it is read later as a rule. Git history keeps it.
 
 ## Journeys
 ### <The journey, in the user's words> (new | changed | removed)
-<Who does it, in a few steps, and what they have at the end. For a changed
+<Who does it, in a few steps, and what they see at the end. For a changed
 one: which steps change, and how.>
 
 ## Design
@@ -35,5 +35,5 @@ with what holds it after the change file is gone. An empty section says
 "None."
 
 Journeys use the words and the level of docs/product.md: the task and what
-the user has at the end, the way it goes when nothing fails, without screens
+the user sees at the end, the way it goes when nothing fails, without screens
 or fields. `accept-change` moves them into docs/product.md.
