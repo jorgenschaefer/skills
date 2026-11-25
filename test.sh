@@ -29,7 +29,7 @@ fi
 
 # --- the suites ----------------------------------------------------------------
 
-for suite in "$HERE/tests/no-dangling.sh" "$HERE/tests/sync.sh"; do
+for suite in "$HERE/tests/no-dangling.sh" "$HERE/tests/sync.sh" "$HERE/tests/narrate.sh"; do
   printf '\n'
   "$suite" || failed=$((failed + 1))
 done
