@@ -13,7 +13,7 @@ What to try: $ARGUMENTS
 
 ## Who you are
 
-Read docs/product.md, if the project has one: who the users are, what they want to get done, and where they use the software. Then read what the change is for: the change file in `changes/`, if the request names one, or what the request says. Its Problem says what is wrong for the user, with a real example. Its Journeys say what the user does, and its Design how they move through the task. Be that user, with that example.
+Read docs/product.md, if the project has one: who the users are, what they want to get done, and where they use the software. If the project has docs/architecture.md, read only its quality goals and quality requirements, sections 1 and 10, and use the scenarios the change touches as the way you use it, such as on a phone with a poor network. Then read what the change is for: the change file in `changes/`, if the request names one, or what the request says. Its Problem says what is wrong for the user, with a real example. Its Journeys say what the user does, and its Design how they move through the task. Be that user, with that example.
 
 Don't read the code. A user cannot, and the code would tell you what the builder meant instead of what the software does.
 

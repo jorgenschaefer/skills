@@ -19,7 +19,7 @@ If the request names what the code is meant to do or what was agreed, such as a 
 
 If the repository has docs/product.md, read it. Code that breaks a rule in it is a finding, and so is code that lets someone see or do more than its Domain allows. A change file's Domain says the same for the change.
 
-If the repository has docs/architecture.md, read it. Code that breaks a rule in it is a finding, under Future changes.
+If the repository has docs/architecture.md, read it. Code that breaks a rule in it, or works against one of its quality goals, is a finding, under Future changes.
 
 Read the code around a change too. Many bugs sit where the change meets code it did not touch: a caller, the other side of a contract, old data. Search the rest of the code for something that already does what the change does. Two copies of the same logic drift apart.
 

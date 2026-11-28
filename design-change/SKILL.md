@@ -65,7 +65,7 @@ The developer hears about every decision on the list before it is built. They ar
 
 - the decision, in one sentence;
 - what it would cost to undo;
-- three options that differ in substance, simplest first. Simple means the least we write, understand and keep. The obvious solution is one of them, not all three. Look for the others in how the real world works and in what the software already has. Say what differs for the developer and the users, not only in technology;
+- three options that differ in substance, simplest first. Simple means the least we write, understand and keep. The obvious solution is one of them, not all three. Look for the others in how the real world works and in what the software already has. Say what differs for the developer and the users, not only in technology, and what each option costs: which quality goal it serves and which it hurts, and how hard it is to undo, where the options differ there;
 - which you recommend, and why.
 
 Where the options look or behave differently, show them as clickable mock-ups, not ASCII.
