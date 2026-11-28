@@ -10,3 +10,5 @@ A review of one change reads that change. In eule, the first part went through a
 Open: what triggers it. A large change, the last change before a release, or a new system's first part. `/review-change` can already review a whole repository.
 
 Seen before in kh-finder obs 4, workout-logbook obs 8 and drk-barmbek "What worked".
+
+Related: `evaluate-existing-architecture.md` also looks at the whole system, but for risks to the quality goals, not for bugs.

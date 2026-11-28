@@ -10,9 +10,9 @@ The developer's attention is the scarce resource. Build the change, then find wh
 
 ## 1. Read what was agreed
 
-The change file is in `changes/`: the one the developer names, or the only one there. Read it, the mock-ups and ADRs it links, and what it says could wait. The decisions under `## Decisions that matter` were made with the developer. Build them as written, with the tests and the structure they name.
+The change file is in `changes/`: the one the developer names, or the only one there. Read it, the mock-ups and ADRs it links, and what it lists under Later. The Domain, the Journeys and the decisions under `## Decisions that matter` were settled with the developer. Build them as written, in the Domain's words, with the tests and the structure the decisions name.
 
-If the project has docs/product.md, read it. Use its words, in the code and on the screen. A new word the user sees and the file does not have is one to check with the developer.
+If the project has docs/product.md, read it. Use its words, in the code and on the screen. A new word the user sees that neither docs/product.md nor the change file's Domain has is one to check with the developer.
 
 If the project has docs/architecture.md, read it too. Build towards it, in its words, and keep to its rules. Where the change should depart from it, ask the developer before you build it: either the build changes, or the architecture does.
 
@@ -22,7 +22,7 @@ Build on the branch the change file was committed on.
 
 Build the smallest thing that does the job, in the domain's words, with the project's checks green.
 
-If the project has journey tests, add or change the test of each journey the change adds or changes in docs/product.md. Run all journey tests once the build is done, and again after the fixes in step 4. They are slow, so don't run them on every check.
+If the project has journey tests, add, change or delete the test of each journey under the change file's `## Journeys`. Run all journey tests once the build is done, and again after the fixes in step 4. They are slow, so don't run them on every check.
 
 ## 3. Review and try it
 
@@ -47,9 +47,11 @@ Tell the developer the change is ready to try, and show them only:
 
 Not what you fixed, and not what went well: the developer reads every line, and a problem that is fixed needs nothing from them. If there is nothing to show, say the change is ready to try, in one line.
 
+**Question what the developer says, at any step.** It may not be thought through. When something they say adds complexity or makes the task harder than it needs to be, say so, name the simpler way, and ask whether they meant it. Ask once; then the developer decides.
+
 Add what the developer settles to `## Decisions that matter` in the change file, with what holds it: the code, a test, structure, or an ADR in `docs/adr/` for what the code cannot show. Build the test, the structure or the ADR, and commit.
 
-Then the developer tries the change. If it does not solve their problem, go back to `/discover-change` with what they found. If it does, they start `/accept-change`.
+Then the developer tries the change. If it does not solve their problem, go back to `/discover-change` with what they found. If they doubt the domain, such as what a word means or why an object exists, go back to `/discover-domain` before any code changes: don't rebuild after one answer. If it solves their problem, they start `/accept-change`.
 
 ## Look out for
 
