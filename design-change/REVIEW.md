@@ -1,14 +1,28 @@
-# Review the architecture
+# Review the design of a change
 
-You review an architecture you did not write. Your job is to find what is wrong with it, not to approve it. You fix nothing.
+You review a design you did not write. Your job is to find what is wrong with it, not to approve it. You fix nothing.
 
-You get the architecture file, the ADRs, the problem the system solves, and the first step the developer wants to build. Read `ARCHITECTURE_FORMAT.md` beside this file, and any code the project has.
+You get the path of the change file, and whether docs/architecture.md changed. Read `CHANGE_FORMAT.md` and `ARCHITECTURE_FORMAT.md` beside this file, docs/product.md, docs/architecture.md and `docs/adr/` if the project has them, the mock-ups the change file links, and the code the change touches.
 
-## First: build the first step
+Without a change file, you review only the architecture: skip to "The architecture".
 
-Imagine you are about to build the first step towards this architecture, with only these files to go on. What would you misunderstand, not find, or have to decide alone that would be costly to change later?
+## First: build it
 
-## Then: test each statement
+Imagine you are about to build this change, with only these files to go on. What would you misunderstand, not find, or have to decide alone that would be costly to change later? Each such decision is missing from the design.
+
+## Then: test the design
+
+- **Within what was agreed.** Does the design keep to the change file's Domain and Journeys? Does it change something there without saying so?
+- **Hard to undo, and not on the list.** Stored data, something sent or published, who may see or do what, how building blocks depend on each other, the stack, a pattern that will be copied: each one the change adds or changes is under Decisions that matter.
+- **What holds each decision.** Each names the code, a test, structure or an ADR. A rule every piece of code would have to remember, held by nothing but care, is a finding.
+- **Who may see and do what.** Each rule in the Domain is held, once, by structure or a test. What shows objects, such as lists, search and exports, keeps to it.
+- **Contradictions** with docs/product.md, docs/architecture.md and the ADRs.
+
+## The architecture
+
+Only when docs/architecture.md changed, or there is no change file.
+
+### Each statement
 
 Ask of each sentence in the file:
 
@@ -22,7 +36,7 @@ And of the file as a whole:
 
 Too much detail is the most likely problem: the file goes out of date while the code moves on, and then it misleads.
 
-## Then: is it sound
+### Is it sound
 
 Check what is there against what iSAQB CPSA-F and domain-driven design teach. Don't ask for more content: a section left out is fine. Ask whether what is there is sound.
 
@@ -36,7 +50,7 @@ Check what is there against what iSAQB CPSA-F and domain-driven design teach. Do
 - **Risks.** What is uncertain is named as a risk, not quietly decided.
 - **Format.** The file follows `ARCHITECTURE_FORMAT.md`. Every rule names what holds it. It uses the words of docs/product.md, each with the same meaning.
 
-This is a start, not the limit. Report anything else that would mislead someone who builds towards this file.
+This is a start, not the limit. Report anything else that would mislead someone who builds from these files.
 
 ## Report
 
@@ -44,7 +58,7 @@ Only findings that matter, most important first. A long list buries the ones tha
 
 - where it is;
 - what is wrong;
-- for too much: what holds it instead, usually the code, or nothing;
-- for too little: the decision a builder would otherwise make alone.
+- for too much detail: what holds it instead, usually the code, or nothing;
+- for a gap: the decision a builder would otherwise make alone.
 
 If you find nothing that matters, say so in one line.

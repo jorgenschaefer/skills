@@ -4,8 +4,7 @@ docs/product.md in the project. It says what the software does today, for
 whom, and in which words. An agent arrives knowing nothing about the project,
 and this file is where it learns what the software is for. It describes what
 is built, not plans: plans are in change files and docs/architecture.md. It
-changes when a change is accepted, and when the architecture names the
-domain's words.
+changes when a change is accepted.
 
 Keep it short, under about 300 lines, so it is read in one go. Say what the
 user wants and what they see, not how the screen does it: "signs in with

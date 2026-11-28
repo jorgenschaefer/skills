@@ -49,13 +49,11 @@ that is not there, and what `sync.sh` does.
 - **`build-change`**: build a change from its change file, check it with a fresh review and a
   user stand-in, fix what they find, and report only what needs the developer. **Typed**:
   start it with `/build-change` in a fresh session once the change is designed.
-- **`design-architecture`**: design the architecture of a large system with iSAQB CPSA-F
-  methods and domain-driven design, and write it to docs/architecture.md, which later
-  changes are built towards and checked against. **Typed**: start it with
-  `/design-architecture`.
-- **`design-change`**: design what in a change would be costly to change, tell the developer
-  about each such decision and ask where there is a real choice, write them into the change
-  file, and record in `docs/adr/` what the code does not show.
+- **`design-change`**: design the software for a change: what in it would be costly to change,
+  and the architecture it is built towards, with iSAQB CPSA-F methods and domain-driven design.
+  It asks the developer where there is a real choice and tells them where there is only one,
+  writes what lasts into docs/architecture.md and `docs/adr/`, and the rest into the change
+  file.
 - **`discover-change`**: find the real problem behind a change and a rough approach, with what
   was found as "this, not that", and write it into a change file. The first step of every
   change.
