@@ -58,6 +58,9 @@ that is not there, and what `sync.sh` does.
   file, and record in `docs/adr/` what the code does not show.
 - **`discover-change`**: find out what a change should do and why, before anything is designed
   or built, and write what was agreed into a change file.
+- **`discover-domain`**: settle with the developer what a change adds to the domain: the
+  objects, the actions on them, who may see and do what, and the words, then the journeys,
+  one question at a time, and write them into the change file.
 - **`git-commit-message`**: write a commit message that follows the repository's conventions.
 - **`human-review`**: write a local HTML page that shows the developer only what in a change
   they should look at themselves: what it seems to do, what is hard to undo or surprising, and
