@@ -56,8 +56,9 @@ that is not there, and what `sync.sh` does.
 - **`design-change`**: design what in a change would be costly to change, tell the developer
   about each such decision and ask where there is a real choice, write them into the change
   file, and record in `docs/adr/` what the code does not show.
-- **`discover-change`**: find out what a change should do and why, before anything is designed
-  or built, and write what was agreed into a change file.
+- **`discover-change`**: find the real problem behind a change and a rough approach, with what
+  was found as "this, not that", and write it into a change file. The first step of every
+  change.
 - **`discover-domain`**: settle with the developer what a change adds to the domain: the
   objects, the actions on them, who may see and do what, and the words, then the journeys,
   one question at a time, and write them into the change file.
