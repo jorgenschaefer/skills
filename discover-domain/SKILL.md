@@ -40,7 +40,7 @@ The facts to ask about:
 
 After each answer, say back what is now settled, in the developer's words. A wrong understanding then shows at once.
 
-When an answer settles another question too, don't ask that one. Where an answer seems to follow from earlier ones, still ask: that it follows is your judgement, and the developer may know more.
+Don't ask what the developer has already answered. But when you only worked an answer out from earlier ones, still ask: the developer may know more.
 
 **Say which bounded context** each object and action belongs to, in the words of docs/architecture.md. When something fits no context, or a word means different things in two places, say so: `/design-change` then changes the architecture. A project with one context says nothing about it.
 

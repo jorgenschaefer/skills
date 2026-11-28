@@ -35,7 +35,7 @@ A clear, small change has one sensible approach. Tell it in a line instead, so t
 
 ## This, not that
 
-Write down what was found on the way, each as the finding and the assumption it replaces: "exercises are shared by all athletes, not kept per athlete", "on a phone in the gym, not at a desk". These are what the next steps must not get wrong. A finding about the real world goes to `/discover-domain`, one about qualities such as a weak network to `/design-change`.
+Write down what was found on the way, each as the finding and the assumption it replaces: "exercises are shared by all athletes, not kept per athlete", "on a phone in the gym, not at a desk". These are what the next steps must not get wrong. `/discover-domain` builds on the findings about the real world, and `/design-change` on those about qualities, such as a weak network.
 
 ## Write it down
 

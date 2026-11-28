@@ -12,7 +12,7 @@ The developer's attention is the scarce resource. Build the change, then find wh
 
 The change file is in `changes/`: the one the developer names, or the only one there. Read it, the mock-ups and ADRs it links, and what it says could wait. The Domain, the Journeys and the decisions under `## Decisions that matter` were settled with the developer. Build them as written, in the Domain's words, with the tests and the structure the decisions name.
 
-If the project has docs/product.md, read it. Use its words, in the code and on the screen. A new word the user sees and the file does not have is one to check with the developer.
+If the project has docs/product.md, read it. Use its words, in the code and on the screen. A new word the user sees that neither docs/product.md nor the change file's Domain has is one to check with the developer.
 
 If the project has docs/architecture.md, read it too. Build towards it, in its words, and keep to its rules. Where the change should depart from it, ask the developer before you build it: either the build changes, or the architecture does.
 

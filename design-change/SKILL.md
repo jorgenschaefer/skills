@@ -61,7 +61,7 @@ Talk German when the developer does. Use the German iSAQB terms where those are 
 
 The developer hears about every decision on the list before it is built. They are asked only where there is a real choice.
 
-**Where there is a real choice, ask.** This skill narrows down which decisions reach the developer. For each one it asks about, it opens up again. One decision at a time. For each:
+**Where there is a real choice, ask.** Few decisions reach the developer, but think wide again about each one that does. Ask about one decision at a time, with:
 
 - the decision, in one sentence;
 - what it would cost to undo;
@@ -70,7 +70,7 @@ The developer hears about every decision on the list before it is built. They ar
 
 Where the options look or behave differently, show them as clickable mock-ups, not ASCII.
 
-If the developer's answer settles another decision on the list too, don't ask about that one. An answer can also seem to follow from earlier decisions. If it would be costly to undo, still put it to the developer: that it follows is your judgement, and the developer may know more.
+Don't ask about a decision the developer's answers have already made. But when you only worked a decision out from earlier answers, still put it to the developer: they may know more.
 
 **Where there is only one sensible option, tell.** List them, one line each, so the developer can object:
 
@@ -120,10 +120,9 @@ Earlier changes missed these. They are a start, not the limit, and not a list of
 - **Several people or devices acting on the same thing**: two screens editing the same record, a double tap or a retry doing an action twice, reports from a phone that arrive late or out of order. Which one counts, and what the record shows afterwards.
 - **What a status shown to the user promises**, such as "connected" or "saved". Users act on it.
 - **A direction in the Approach that is itself hard to undo**, such as "the app has to work offline". The developer already chose it, so tell it rather than ask, and record it and its reason in an ADR. How to achieve it is yours to design.
-- **An architecture question that seems covered by an earlier answer.** Visit it anyway, if the change touches it. Skipped questions hide the worst flaws.
 - **A "later" in docs/architecture.md.** Write only what shapes a decision now, and name that decision. A plain todo goes to the backlog.
 - **A new project.** There is no code. The stack is always on the list, unless an ADR records it, and a design system if it has screens: ask about it with mock-ups of components, type, colours and spacing. If the repository has no commits yet, make an empty commit on the default branch before you create the change's branch, so the branch has something to be compared against.
-- **A new system that will grow**: the first change goes through every architecture question, and is a long session. Design the target for the later goals in the Approach too, not only the first part.
+- **A new system that will grow**: the first change is a long session. Design the target for the later goals in the Approach and for what the Domain lists as Later, not only for the first part.
 - **Rethinking the architecture without a change**, when the developer asks. Ask what brought them here: which change or insight does not fit the file? Start at the question it touches. There is no change file: commit docs/architecture.md and the ADRs on a branch of their own, and the review gets only the architecture.
 - **A completely new page in an existing app.** Show it as a mock-up before it is built, even when there is nothing to ask.
 - **Mock-ups of options.** Put them in the real page, with everything already on it: whether an option fits often depends on what is next to it.
