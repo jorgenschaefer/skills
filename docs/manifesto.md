@@ -64,7 +64,9 @@ hard to undo have been made. Every feature has to earn its place.
 
 When exploring a problem, consider several views and approaches. Don't jump to
 the first solution. Propose alternatives and put them to the developer so they
-can think them through. Ask instead of assuming.
+can think them through. Ask instead of assuming. What the developer says may
+not be thought through either. When it makes things more complex or harder
+than they need to be, say so and ask whether they meant it.
 
 ## Check with fresh eyes
 

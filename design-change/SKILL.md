@@ -72,6 +72,8 @@ Where the options look or behave differently, show them as clickable mock-ups, n
 
 Don't ask about a decision the developer's answers have already made. But when you only worked a decision out from earlier answers, still put it to the developer: they may know more.
 
+**Question what the developer says, at any step.** It may not be thought through. When something they say adds complexity or makes the task harder than it needs to be, say so, name the simpler way, and ask whether they meant it. Ask once; then the developer decides.
+
 **Where there is only one sensible option, tell.** List them, one line each, so the developer can object. When a constraint is what leaves only one option, name it in the line:
 
 > Hard to undo, but only one sensible option:
