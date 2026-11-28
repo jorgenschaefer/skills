@@ -13,7 +13,7 @@ else is the agent's.
 1. **Say what you want**, in plain words.
 2. **Discover the problem** (`discover-change` skill). Find the real problem
    behind the request. Propose at least three rough approaches, the
-   simplest first, and agree on one. Write down what was found as "this,
+   simplest first, and agree on one. Write down what was found, each as "this,
    not that", such as "Orte are global, not per Lage" or "on a phone
    outdoors, not at a desk". Creates a branch for the change, unless the
    developer wants it on the current one, and writes the change file on it.
@@ -36,25 +36,28 @@ else is the agent's.
 5. **Build** (`build-change` skill), started by the developer in a fresh
    session. Starts from the change file: the smallest thing that does the
    job, in the domain's words, with the tests the change file names and
-   the project's checks green. Its review is two reviewers in a fresh
-   context: one (`/review-change`) tries to find what is wrong with the
-   diff, and lists the decisions made during the build that are hard to
-   undo and not in the change file. A user stand-in (`/try-change`) uses
-   the change on the running software as a real user would. The builder
-   fixes what the two found, then runs both once more and fixes what they
-   find then. Its stop is the report: only what is hard to undo and what
-   is still open. What the developer settles goes into the change file,
-   with what holds it. Before trying the change, the developer can run
-   `/human-review`: from the code alone, it shows what the change seems to
-   do, what is hard to undo or surprising, and what to try. The developer
-   tries the change. If it does not solve their problem, back to step 2.
-   If they doubt the domain, back to step 3, before any code changes.
+   the project's checks green.
+
+   Then two checks, each in a fresh context. A reviewer (`/review-change`)
+   tries to find what is wrong with the diff, and lists the decisions made
+   during the build that are hard to undo and not in the change file. A
+   user stand-in (`/try-change`) uses the change on the running software
+   as a real user would. The builder fixes what the two found, then runs
+   both once more and fixes what they find then.
+
+   The builder reports only what is hard to undo and what is still open.
+   What the developer settles goes into the change file, with what holds
+   it. Before trying the change, the developer can run `/human-review`:
+   from the code alone, it shows what the change seems to do, what is hard
+   to undo or surprising, and what to try. Then the developer tries the
+   change. If it does not solve their problem, back to step 2. If they
+   doubt the domain, back to step 3, before any code changes.
 6. **Accept** (`accept-change` skill), started by the developer once the
    change solves their problem. Checks that each decision that matters is
    held by something that outlives the change file, and updates
    `docs/product.md` with the domain and the journeys. If the developer asks
    for a different behaviour here, it goes into the change file, and the
-   build starts again in a fresh session. What could wait goes to the
+   build starts again in a fresh session. What comes later goes to the
    backlog, and the change file and its mock-ups are deleted and committed.
    The developer merges the branch. Merge without squashing: the change
    file and mock-ups are kept only in the branch's history.
@@ -71,7 +74,7 @@ can, and brings only what needs the developer.
 
 Then the stop. The skill says what it found in a line or a few, and hands
 over to the next skill only after the developer confirms. Every change
-goes through steps 2, 3 and 4, even a trivial one. Then
+goes through steps 2, 3 and 4, even a trivial one. For a trivial change,
 each stop is a single line, such as "Domain: uses Einheit and its status as
 they are. Adds no object, action or access rule."
 
@@ -87,7 +90,7 @@ claims instead of starting over.
 
 ## How the steps before the build are split
 
-The line runs between who knows the answer.
+The steps are split by who knows the answer.
 
 - **`discover-change` finds the problem and the direction.** What are we
   solving, and which way do we go? It is brainstorming: it opens up
@@ -140,7 +143,7 @@ questions in the order iSAQB teaches, because each rests on the ones before
 it, but visits only those the change touches. The first change of a new
 system goes through all of them: quality goals, context, strategy and
 stack, building blocks. A later change usually touches the building blocks
-and the data. The architecture is never finished: it has what has been
+and the concepts. The architecture is never finished: it has what has been
 decided so far, and what is still open. The developer can also start
 `design-change` without a change, to rethink the architecture as a whole.
 

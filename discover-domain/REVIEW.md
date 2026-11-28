@@ -16,10 +16,11 @@ Imagine you are about to design the data and the screens of this change, with on
 - **Who may see and do what.** Every action has someone who may do it, and every object someone who may see it. What shows objects, such as lists, search and exports, follows the same rules.
 - **Where objects live.** Each object says what it belongs to, or that it belongs to nothing. Nothing that belongs to something outlives it without saying so.
 - **States.** Each state is reached by some action, and an object can leave each state that is not its last.
+- **Deleting.** What happens to an object, and to what belongs to it, when it is removed or closed.
 - **Words.** A word used for two things, two words for one thing, or a word that differs from docs/product.md without saying so.
 - **Software in the domain.** Tables, codes, IDs, screens or fields: something about the software, not the world.
 - **The journeys.** Each uses only actions the Domain has. The user gets from the Problem's real instance to what they need. A journey of this user or another that the change touches, and the file does not list.
-- **The scope.** The Domain holds more than the change needs, or "Later" holds something it needs.
+- **The scope.** The Domain holds more than the change needs, or Later holds something it needs.
 - **Against docs/product.md and docs/architecture.md.** A contradiction, or an object or action that fits no bounded context.
 
 This is a start, not the limit. Report anything else that would mislead someone who designs or builds from this file.

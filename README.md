@@ -55,11 +55,11 @@ that is not there, and what `sync.sh` does.
   writes what lasts into docs/architecture.md and `docs/adr/`, and the rest into the change
   file.
 - **`discover-change`**: find the real problem behind a change and a rough approach, with what
-  was found as "this, not that", and write it into a change file. The first step of every
+  was found, each as "this, not that", and write it into a change file. The first step of every
   change.
-- **`discover-domain`**: settle with the developer what a change adds to the domain: the
-  objects, the actions on them, who may see and do what, and the words, then the journeys,
-  one question at a time, and write them into the change file.
+- **`discover-domain`**: settle with the developer, one question at a time, what a change adds
+  to the domain: the objects, the actions on them, who may see and do what, and the words.
+  Then the journeys. Writes them into the change file.
 - **`git-commit-message`**: write a commit message that follows the repository's conventions.
 - **`human-review`**: write a local HTML page that shows the developer only what in a change
   they should look at themselves: what it seems to do, what is hard to undo or surprising, and

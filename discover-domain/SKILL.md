@@ -13,7 +13,7 @@ Settle only what the change touches. A change that adds or changes no object, ac
 
 ## Before you ask
 
-1. **Read the change file** in `changes/`: its Problem, Approach and This, not that.
+1. **Read the change file** in `changes/`: its Problem, Approach and Findings.
 2. **Read docs/product.md, if the project has one**: its Domain, Journeys, Rules and Words. Use its words.
 3. **Read docs/architecture.md, if the project has one**, for its bounded contexts.
 4. **Read the code the change touches**, to see what it models today. Where the code differs from docs/product.md or from the change file, that is a question.
@@ -34,7 +34,7 @@ The facts to ask about:
 - what is found, named or recorded, and what is only shown;
 - which actions change which objects, who does them, and what they record;
 - which states an object goes through, and which action moves it on;
-- which rules hold even without software, such as "a closed Einsatz accepts no new reports";
+- which rules hold even without software, such as "a closed operation accepts no new reports";
 - who may see which objects, and do which actions;
 - which word people use for each thing.
 
@@ -56,7 +56,7 @@ Ask where there is a real choice: who does the task, where it starts, what the u
 
 ## Write it down
 
-Write the Domain and the Journeys into the change file, in the format of `CHANGE_FORMAT.md`. The Domain has the shape of the Domain section in `PRODUCT_FORMAT.md`, and holds only what the change adds or changes. What was named but belongs to a later change goes under "Later", what is not settled under "Open", and what could wait under Could wait. A change that touches nothing writes the claim in a line.
+Write the Domain and the Journeys into the change file, in the format of `CHANGE_FORMAT.md`. The Domain has the shape of the Domain section in `PRODUCT_FORMAT.md`, and holds only what the change adds or changes. What was named but belongs to a later change goes under Later, and what is not settled under "Open". A change that touches nothing writes the claim in a line.
 
 Have it reviewed in a fresh context: start a subagent with the text of `REVIEW.md` as its prompt, and give it the path of the change file. Don't give it this conversation or your view of the domain: it is there to see what a reader sees. Fix what is only form yourself. Keep each finding about content for the stop.
 
@@ -66,7 +66,7 @@ Commit the change file on the change's branch.
 
 Tell the developer what was settled, in a few lines: the objects, actions, access rules and domain rules the change adds or changes, and the journeys. When nothing was added, one line: "Domain: uses the workout and its sets as they are. Adds no object, action or access rule." Then put each finding of the review to them, with what you recommend.
 
-Hand over to `/design-change` only after the developer confirms.
+Write what they correct into the change file and commit it. Hand over to `/design-change` only after the developer confirms.
 
 ## Look out for
 
@@ -74,4 +74,4 @@ A start, not the limit.
 
 - **Coming back after a build**, because the developer doubts a word or an object. Read the code as built, and settle the domain again from what they doubt, before any code changes. Don't rebuild after one answer. Update the change file's Domain, and the design and the build follow again.
 - **A domain with words or catalogues of its own**, such as an authority's terms or a standard set of symbols. Find them before you ask, and search for them if needed. Suggest reusing them, and extending them where they don't fit. They often settle a word question faster than asking does.
-- **A new project.** There is no docs/product.md and no code. Settle the domain of the first part, and write what later parts will need under "Later", so the design can serve it.
+- **A new project.** There is no docs/product.md and no code. Settle the domain of the first part, and write what later parts will need under Later, so the design can serve it.

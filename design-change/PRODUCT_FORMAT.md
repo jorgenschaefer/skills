@@ -50,8 +50,9 @@ the actions that change them, and who may see and do what. Each object and
 action in a line or two, in the domain's words, not as tables or screens.
 "Belongs to" says where an object lives: a set belongs to a workout, an
 exercise to nothing, because it outlives every workout. What the software
-only shows, such as a chart of progress, is not an object. Who may see and do
-what is harm hard to undo when broken, so each line names what holds it.
+only shows, such as a chart of progress, is not an object. Breaking who may
+see and do what does harm that is hard to undo, so each line names what
+holds it.
 
 **Journeys** are the tasks the software is for, usually five to fifteen. Each
 is the way it goes when nothing fails. Errors and unusual cases are held by

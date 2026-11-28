@@ -14,7 +14,7 @@ Imagine you are about to build this change, with only these files to go on. What
 
 - **Within what was agreed.** Does the design keep to the change file's Domain and Journeys? Does it change something there without saying so?
 - **Hard to undo, and not on the list.** Stored data, something sent or published, who may see or do what, how building blocks depend on each other, the stack, a pattern that will be copied: each one the change adds or changes is under Decisions that matter.
-- **What holds each decision.** Each names the code, a test, structure or an ADR. A rule every piece of code would have to remember, held by nothing but care, is a finding.
+- **What holds each decision.** Each names the code, a test, structure, an ADR or docs/architecture.md. A rule every piece of code would have to remember, held by nothing but care, is a finding.
 - **Who may see and do what.** Each rule in the Domain is held, once, by structure or a test. What shows objects, such as lists, search and exports, keeps to it.
 - **Contradictions** with docs/product.md, docs/architecture.md and the ADRs.
 

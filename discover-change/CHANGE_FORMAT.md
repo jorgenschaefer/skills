@@ -13,15 +13,14 @@ it is read later as a rule. Git history keeps it.
 ## Approach
 <The general direction chosen. Also considered: <the others, one line each>.>
 
-## This, not that
+## Findings
 - <What was found>, not <what one could have assumed>.
 
 ## Domain
 <What the change adds to the domain or changes in it, in the shape of the
-Domain section of docs/product.md: objects, actions, who may see and do
-what, the rules, and words, under a heading per bounded context when there is more
-than one.>
-Later: <what was named but belongs to a later change>
+Domain, Rules and Words sections of docs/product.md: objects, actions, who
+may see and do what, rules and words, under a heading per bounded context
+when there is more than one.>
 Open: <what is not settled yet>
 
 ## Journeys
@@ -34,14 +33,14 @@ end. For a changed one: which steps change, and how.>
 system, the data. Links to the mock-ups in changes/.>
 
 ## Decisions that matter
-- <the decision> - held by <the code | a test of what | structure: what | docs/adr/NNNN-<slug>.md>
+- <the decision> - held by <the code | a test of what | structure: what | docs/adr/NNNN-<slug>.md | docs/architecture.md>
 
-## Could wait
-- <item> -> backlog
+## Later
+- <what was named but belongs to a later change> (sure | maybe)
 ```
 
-`discover-change` writes Problem, Approach, This not that and Could wait.
-`discover-domain` writes Domain and Journeys, and adds to Could wait.
+`discover-change` writes Problem, Approach, Findings and Later.
+`discover-domain` writes Domain and Journeys, and adds to Later.
 `design-change` adds Design and Decisions that matter: every decision it
 told or asked, each with what holds it after the change file is gone.
 
@@ -50,12 +49,18 @@ the claim the developer confirmed, in a line, such as "None: uses the workout
 and its sets as they are." The builder reads the claims, and the
 reviewers can question them.
 
-**This, not that** holds what was found while discovering the problem, each
-as the finding and the assumption it replaces. "Exercises are shared by
-all athletes, not kept per athlete" goes to the domain; "on a phone in the
-gym, not at a desk" goes to the design. So does a constraint, such as
-"shifts come from the rota system, not a list of our own". Any step that
-hears of a constraint adds it here.
+**Findings** holds what was found while discovering the problem, each
+as the finding and the assumption it replaces. `/discover-domain` builds on
+findings about the real world, such as "exercises are shared by all
+athletes, not kept per athlete", and `/design-change` on those about
+qualities, such as "on a phone in the gym, not at a desk". It also holds
+constraints, such as "shifts come from the rota system, not a list of our
+own". Any step that hears of a constraint adds it here.
+
+**Later** holds what was named but belongs to a later change: later goals,
+parts of the domain, and what could wait. Mark what the developer called
+sure or maybe. `/design-change` allows for what shapes a decision now, and
+`accept-change` puts the rest on the backlog.
 
 **Domain** uses the words of docs/product.md, and says only what the change
 adds or changes. Nothing in it is about tables, screens or code.

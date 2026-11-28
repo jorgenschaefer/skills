@@ -7,6 +7,8 @@ description: Design the software for a change - what in it would be costly to ch
 
 The developer's attention is the scarce resource. Spend it only on decisions that would be hard to undo. Make every other decision yourself, and don't mention it.
 
+Talk German when the developer does. Use the German iSAQB terms where those are the usual ones, such as Qualitätsziele, Kontextabgrenzung and Bausteinsicht.
+
 `/discover-change` found the problem and the direction. `/discover-domain` settled the domain with the developer: the objects, the actions, who may see and do what, and the journeys. This skill designs the software for it: whatever is costly to change, whether architecture, interaction, look or data. Here you know the options, and the developer decides by cost. The builder designs the rest.
 
 ## What is hard to undo
@@ -28,14 +30,14 @@ The colour of one button, wording and internal names are not hard to undo, even 
 
 ## Before you ask
 
-1. **Read what was agreed**: the change file in `changes/`. Its Problem, Approach, This, not that, Domain and Journeys were agreed with the developer. Design within them. The journeys say which actions the user takes; how they move through each step is yours to design.
+1. **Read what was agreed**: the change file in `changes/`. Its Problem, Approach, Findings, Domain and Journeys were agreed with the developer. Design within them. The journeys say which actions the user takes; how they move through each step is yours to design.
 2. **Read `docs/adr/`.** If the change would break a recorded decision, that is a decision that matters.
 3. **Read docs/product.md, if the project has one**, and use its words. Changing or removing a journey or a rule there is a decision that matters: users rely on it.
 4. **Read docs/architecture.md, if the project has one.** It is the target the change is built towards; use its words. If a rule there names a check that does not exist yet, and the change touches what the rule covers, the change builds the check: name it in the change file.
 5. **Read the code the change touches**, to see what it already stores, sends and allows.
 6. **List the decisions that matter**, with the architecture questions below. For each, name what it would cost to undo. If you cannot name a cost, it is not on the list. In a small change to an existing project the list is often empty.
 
-If the list is empty, the stop is one line, and the change file says so in a line.
+If the list is empty, the change file says so in a line.
 
 ## The architecture
 
@@ -55,8 +57,6 @@ The first change of a new system touches all of them. A later change usually tou
 
 **A rule written in a file is a convention, and conventions break.** For each rule the architecture sets, such as "the planning context does not read the billing context's data", name what holds it: a check that fails the build, by default, or the reviewer, only where no check can hold it. A check that does not exist yet is built by the first change that touches what the rule covers.
 
-Talk German when the developer does. Use the German iSAQB terms where those are the usual ones, such as Qualitätsziele, Kontextabgrenzung and Bausteinsicht.
-
 ## Telling and asking
 
 The developer hears about every decision on the list before it is built. They are asked only where there is a real choice.
@@ -65,7 +65,8 @@ The developer hears about every decision on the list before it is built. They ar
 
 - the decision, in one sentence;
 - what it would cost to undo;
-- three options that differ in substance, simplest first. Simple means the least we write, understand and keep. The obvious solution is one of them, not all three. Look for the others in how the real world works and in what the software already has. Say what differs for the developer and the users, not only in technology, and what each option costs: which quality goal it serves and which it hurts, and how hard it is to undo, where the options differ there;
+- three options that differ in substance, simplest first. Simple means the least we write, understand and keep. The obvious solution is one of them, not all three. Look for the others in how the real world works and in what the software already has;
+- for each option, what differs for the developer and the users, not only in the technology, and which quality goal it serves or hurts. Name its cost to undo where that differs between the options;
 - which you recommend, and why.
 
 Where the options look or behave differently, show them as clickable mock-ups, not ASCII.
@@ -87,7 +88,7 @@ Write each decision where it still holds, as soon as the developer makes it, so 
 - **Still holds after this change**: docs/architecture.md, in the format of `ARCHITECTURE_FORMAT.md`, or an ADR for a choice between real options, such as the stack or a vendor. Write each ADR as `docs/adr/NNNN-<slug>.md`, in the format of `ADR_FORMAT.md`. If it replaces a recorded decision, delete that file in the same change.
 - **Only for this change**: the change file's Design and Decisions that matter, in the format of `CHANGE_FORMAT.md`, and the mock-ups. Save each mock-up in `changes/`, next to the change file and named after it: `changes/YYYY-MM-DD-<slug>-<what>.html`. Not in the chat or a scratch directory: the builder will not see those.
 
-List every decision you told or asked under Decisions that matter, not only the ones you asked, and those that went into the architecture too. Before there is code, the change file is their only record of this change.
+Under Decisions that matter, list every decision you told or asked, including those that went into docs/architecture.md or an ADR. Before there is code, the change file is their only record of this change.
 
 The change file is deleted when the change is done, so each decision also needs something that holds it afterwards:
 
@@ -95,6 +96,7 @@ The change file is deleted when the change is done, so each decision also needs 
 - **A test** holds a promise about behaviour, such as old saves still parsing after a deploy, or the last save winning when two phones save the same set. Name the test in the change file; the builder writes it.
 - **Structure** holds a rule every piece of code would otherwise have to remember. Name it in the change file; the builder builds it. Don't settle for "every route checks the login"; decide that the login is checked once, for all routes.
 - **An ADR** holds what the code cannot show: a hosting provider, a vendor contract, a promise made to a partner, a rule such as "this email never goes to third parties".
+- **docs/architecture.md** holds a rule about the structure that no check can hold. `/review-change` checks the code against it.
 
 When a decision here changes something the change file says, such as its Domain or Journeys, update the change file yourself and tell the developer.
 
@@ -106,7 +108,7 @@ Commit docs/architecture.md, the ADRs, your part of the change file and the mock
 
 ## Then stop
 
-End with every decision on the list, told or asked, one line each, as in Decisions that matter. Say which went into the architecture. The developer reads this, not the change file. A decision missing here is one they never saw. When the list is empty, one line: "Design: nothing hard to undo." Then put each finding of the review to them, with what you recommend.
+End with every decision on the list, told or asked, one line each, as in Decisions that matter. Say which went into the architecture. The developer reads this, not the change file. A decision missing here is one they never saw. When the list is empty, one line: "Design: nothing hard to undo." Then put each finding of the review to them, with what you recommend. Write what they correct where it belongs, and commit it.
 
 When the developer confirms, tell them what to set up first, if anything, and to start the build in a fresh session with `/build-change`. Don't start it here: the builder works from what is in the repository, not from this conversation.
 
@@ -124,8 +126,8 @@ Earlier changes missed these. They are a start, not the limit, and not a list of
 - **What a status shown to the user promises**, such as "connected" or "saved". Users act on it.
 - **A direction in the Approach that is itself hard to undo**, such as "the app has to work offline". The developer already chose it, so tell it rather than ask, and record it and its reason in an ADR. How to achieve it is yours to design.
 - **A "later" in docs/architecture.md.** Write only what shapes a decision now, and name that decision. A plain todo goes to the backlog.
-- **A new project.** There is no code. The stack is always on the list, unless an ADR records it, and a design system if it has screens: ask about it with mock-ups of components, type, colours and spacing. If the repository has no commits yet, make an empty commit on the default branch before you create the change's branch, so the branch has something to be compared against.
-- **A new system that will grow**: the first change is a long session. Design the target for the later goals in the Approach and for what the Domain lists as Later, not only for the first part.
+- **A new project.** There is no code. The stack is always on the list, unless an ADR records it, and a design system if it has screens: ask about it with mock-ups of components, type, colours and spacing.
+- **A new system that will grow**: the first change is a long session. Design the target for what the change file lists under Later, not only for the first part.
 - **Rethinking the architecture without a change**, when the developer asks. Ask what brought them here: which change or insight does not fit the file? Start at the question it touches. There is no change file: commit docs/architecture.md and the ADRs on a branch of their own, and the review gets only the architecture.
 - **A completely new page in an existing app.** Show it as a mock-up before it is built, even when there is nothing to ask.
 - **Mock-ups of options.** Put them in the real page, with everything already on it: whether an option fits often depends on what is next to it.
