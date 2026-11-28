@@ -53,7 +53,9 @@ reviewers can question them.
 **This, not that** holds what was found while discovering the problem, each
 as the finding and the assumption it replaces. "Exercises are shared by
 all athletes, not kept per athlete" goes to the domain; "on a phone in the
-gym, not at a desk" goes to the design.
+gym, not at a desk" goes to the design. So does a constraint, such as
+"shifts come from the rota system, not a list of our own". Any step that
+hears of a constraint adds it here.
 
 **Domain** uses the words of docs/product.md, and says only what the change
 adds or changes. Nothing in it is about tables, screens or code.

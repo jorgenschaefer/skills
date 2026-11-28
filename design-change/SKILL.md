@@ -41,7 +41,7 @@ If the list is empty, the stop is one line, and the change file says so in a lin
 
 The architecture is the target each change is built towards, in docs/architecture.md. It grows change by change: each change adds the decisions that still hold after it. Go through the questions in the order iSAQB teaches, because each rests on the ones before it, and visit each one the change touches:
 
-1. **Quality goals and constraints.** The three to five quality goals that matter most, ranked, each with a scenario that makes it concrete. The change file's findings about qualities, such as "on a phone in the gym, not at a desk", are where they come from. Constraints the team cannot change, such as the law, the budget or systems that must be used.
+1. **Quality goals and constraints.** The three to five quality goals that matter most, ranked, each with a scenario that makes it concrete. The change file's findings about qualities, such as "on a phone in the gym, not at a desk", are where they come from. Constraints the team cannot change, such as the law, the budget or systems that must be used. They come from the same findings, and from the constraints in docs/architecture.md.
 2. **Context.** Who uses the system and which outside systems it talks to. What crosses the system's boundary, in both directions.
 3. **Solution strategy.** The few basic choices the rest rests on, such as the stack and the architecture style, each with the quality goal it serves.
 4. **Building blocks and their interfaces.** The bounded contexts of the domain are the top-level building blocks. Which may depend on which, and what each offers the others.
@@ -72,10 +72,11 @@ Where the options look or behave differently, show them as clickable mock-ups, n
 
 Don't ask about a decision the developer's answers have already made. But when you only worked a decision out from earlier answers, still put it to the developer: they may know more.
 
-**Where there is only one sensible option, tell.** List them, one line each, so the developer can object:
+**Where there is only one sensible option, tell.** List them, one line each, so the developer can object. When a constraint is what leaves only one option, name it in the line:
 
 > Hard to undo, but only one sensible option:
 > - `invoices.due_date`, a date column on the invoice
+> - shifts come from the rota system, not a list of our own: you said it must be used
 
 ## Recording them
 

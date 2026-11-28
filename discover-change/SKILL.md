@@ -25,7 +25,7 @@ Match the depth to the request. A clear, small change needs a few lines, not a l
 
 ## Propose
 
-**Offer at least three approaches** that differ in substance, not in detail. An approach is a general direction. It comes from how the real world works, not from technology. Where you can, say it as what the user does: "the coach enters the results after training" and "each athlete logs their own sets" are two approaches. Put the simplest first and call it the simplest. Simple means the least we write, understand and keep. For each, say in a few lines what it is, what it is good for, and what it costs. Say which you would pick and why, and then let the developer think.
+**Offer at least three approaches** that differ in substance, not in detail. An approach is a general direction. It comes from how the real world works, not from technology. Where you can, say it as what the user does: "the coach enters the results after training" and "each athlete logs their own sets" are two approaches. Put the simplest first and call it the simplest. Simple means the least we write, understand and keep. For each, say in a few lines what it is, what it is good for, and what it costs. When a constraint rules out an approach, name both, so the developer can question the constraint. Say which you would pick and why, and then let the developer think.
 
 **Keep it small.** The developer will learn by using the software. Prefer the approach that can be used soonest and that leaves the decisions that are hard to undo for later, when more is known. Name what could wait.
 
