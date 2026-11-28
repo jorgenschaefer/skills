@@ -34,6 +34,7 @@ The facts to ask about:
 - what is found, named or recorded, and what is only shown;
 - which actions change which objects, who does them, and what they record;
 - which states an object goes through, and which action moves it on;
+- which rules hold even without software, such as "a closed Einsatz accepts no new reports";
 - who may see which objects, and do which actions;
 - which word people use for each thing.
 
@@ -61,7 +62,7 @@ Commit the change file on the change's branch.
 
 ## Then stop
 
-Tell the developer what was settled, in a few lines: the objects, actions and access rules the change adds or changes, and the journeys. When nothing was added, one line: "Domain: uses the workout and its sets as they are. Adds no object, action or access rule." Then put each finding of the review to them, with what you recommend.
+Tell the developer what was settled, in a few lines: the objects, actions, access rules and domain rules the change adds or changes, and the journeys. When nothing was added, one line: "Domain: uses the workout and its sets as they are. Adds no object, action or access rule." Then put each finding of the review to them, with what you recommend.
 
 Hand over to `/design-change` only after the developer confirms.
 

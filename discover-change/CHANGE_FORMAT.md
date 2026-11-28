@@ -19,7 +19,7 @@ it is read later as a rule. Git history keeps it.
 ## Domain
 <What the change adds to the domain or changes in it, in the shape of the
 Domain section of docs/product.md: objects, actions, who may see and do
-what, and words, under a heading per bounded context when there is more
+what, the rules, and words, under a heading per bounded context when there is more
 than one.>
 Later: <what was named but belongs to a later change>
 Open: <what is not settled yet>
