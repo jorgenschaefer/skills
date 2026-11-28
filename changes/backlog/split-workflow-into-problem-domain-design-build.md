@@ -60,6 +60,7 @@ Every change goes through all steps. Today a clear, small change skips discovery
 - `CHANGE_FORMAT.md`: the findings, and a Domain section written by the domain step.
 - `PRODUCT_FORMAT.md` and `accept-change`: product.md keeps the domain between changes: objects and actions per context, who may do what, then Journeys, Rules and Words. The change file is deleted, so without this the model is lost after accept.
 - `build-change`: when the developer doubts the model, go back to the domain step before touching code.
+- Every step before the build ends with a fresh-context review of what it wrote, as the build does for the code. The domain reviewer can't know whether the domain is true, but it can find what doesn't fit together. Above all, the objects and the actions have to agree: every relation between objects is made or changed by some action, and every effect of an action is in the model. Other examples: a word used for two things, an action without a rule for who may do it, a journey that uses an action the model doesn't have, an object with no level.
 - `docs/workflow.md` first, then the skills.
 
 ### Watch
