@@ -26,6 +26,12 @@ has what each step changed. Two of them come up below:
 - Step 2: a test holds a promise about behaviour, and structure holds a rule
   every piece of code would have to remember.
 
+Since then the workflow was split into problem, domain, design and build
+(`docs/evidence/2026-11-28-eule-lagekarte.md`). `discover-change` got
+smaller, `discover-domain` is new, and `design-architecture` was merged
+into `design-change`. Line numbers below point at older versions of the
+skills.
+
 ## How to work on this
 
 - **A change that answers a test run names the observation it answers.**
@@ -61,6 +67,18 @@ Workout-tracker was the third run, on a new project. It showed that the
 builder still decides things alone (finding 2). Its evidence file says
 little about the other questions below, so they are still open. Watch especially:
 
+- **The split into problem, domain, design and build**, which no run has
+  used yet:
+  - whether `discover-domain` settles the domain before the build, so the
+    developer no longer finds a wrong model in the built software;
+  - whether the stops stay one line on a small change, and whether the
+    developer reads the claims or clicks through them;
+  - whether the domain reviewer finds objects and actions that don't agree;
+  - whether `design-change` visits each architecture question a change
+    touches, and whether the first change of a new system becomes too
+    long a session;
+  - whether docs/product.md, with the domain in it, stays under about 300
+    lines.
 - **What the kh-finder and workout-tracker runs did not answer:**
   - what `review-change` and `try-change` miss that the developer then finds.
     Workout-tracker has one case: both reviews missed a decision nobody
