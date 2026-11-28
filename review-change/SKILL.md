@@ -17,7 +17,7 @@ The request names what to review: a diff, a branch, commits, or the whole reposi
 
 If the request names what the code is meant to do or what was agreed, such as a change file, the changelogs of an upgrade or a few lines in the request itself, read that first. A bug is code that does not do what it was meant to.
 
-If the repository has docs/product.md, read it. Code that breaks a rule in it is a finding.
+If the repository has docs/product.md, read it. Code that breaks a rule in it is a finding, and so is code that lets someone see or do more than its Domain allows. A change file's Domain says the same for the change.
 
 If the repository has docs/architecture.md, read it. Code that breaks a rule in it is a finding, under Future changes.
 
