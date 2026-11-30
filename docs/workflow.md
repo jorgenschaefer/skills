@@ -47,14 +47,16 @@ else is the agent's.
 
    The builder reports only what is hard to undo and what is still open.
    What the developer settles goes into the change file, with what holds
-   it. Before trying the change, the developer can run `/human-review`:
+   it. Code that changes after the report gets one more review and try.
+   Before trying the change, the developer can run `/human-review`:
    from the code alone, it shows what the change seems to do, what is hard
    to undo or surprising, and what to try. Then the developer tries the
    change. If it does not solve their problem, back to step 2. If they
    doubt the domain, back to step 3, before any code changes.
 6. **Accept** (`accept-change` skill), started by the developer once the
-   change solves their problem. Checks that each decision that matters is
-   held by something that outlives the change file, and updates
+   change solves their problem. Reviews and tries the commits made after
+   the build, such as fixes from feedback. Checks that each decision that
+   matters is held by something that outlives the change file, and updates
    `docs/product.md` with the domain and the journeys. If the developer asks
    for a different behaviour here, it goes into the change file, and the
    build starts again in a fresh session. What comes later goes to the

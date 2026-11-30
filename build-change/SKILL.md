@@ -51,6 +51,8 @@ Not what you fixed, and not what went well: the developer reads every line, and 
 
 Add what the developer settles to `## Decisions that matter` in the change file, with what holds it: the code, a test, structure, or an ADR in `docs/adr/` for what the code cannot show. Build the test, the structure or the ADR, and commit.
 
+When the code changes after the report, from the developer's answers or their feedback, run `/review-change` and `/try-change` once more on what changed since their last round. Fix what they find, and report as in step 5.
+
 Then the developer tries the change. If it does not solve their problem, go back to `/discover-change` with what they found. If they doubt the domain, such as what a word means or why an object exists, go back to `/discover-domain` before any code changes: don't rebuild after one answer. If it solves their problem, they start `/accept-change`.
 
 ## Look out for

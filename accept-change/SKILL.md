@@ -1,6 +1,6 @@
 ---
 name: accept-change
-description: Wrap up a change the developer has tried and accepted - check that every decision that matters is held by something that outlives the change file, update docs/product.md, put what comes later on the backlog, and delete the change file and its mock-ups. Started by the developer once the change solves their problem.
+description: Wrap up a change the developer has tried and accepted - review and try what changed after the build, check that every decision that matters is held by something that outlives the change file, update docs/product.md, put what comes later on the backlog, and delete the change file and its mock-ups. Started by the developer once the change solves their problem.
 disable-model-invocation: true
 ---
 
@@ -12,11 +12,12 @@ The change is on its own branch. Its change file is in `changes/`. Read it.
 
 **Question what the developer says, at any step.** It may not be thought through. When something they say adds complexity or makes the task harder than it needs to be, say so, name the simpler way, and ask whether they meant it. Ask once; then the developer decides.
 
-1. **Check what holds each decision and need.** The change file is about to be deleted. Each decision under `## Decisions that matter` names what holds it afterwards: the code, a test, structure, an ADR in `docs/adr/`, or a rule in docs/architecture.md. Check that each is there and holds the decision. Add what is missing, and run the project's checks.
+1. **Review and try what came after the build.** Commits made after the build's last `/review-change` and `/try-change`, such as fixes from the developer's feedback, were seen by neither. Run both on those commits, fix what they find, and run the project's checks.
+2. **Check what holds each decision and need.** The change file is about to be deleted. Each decision under `## Decisions that matter` names what holds it afterwards: the code, a test, structure, an ADR in `docs/adr/`, or a rule in docs/architecture.md. Check that each is there and holds the decision. Add what is missing, and run the project's checks.
    Then read `## Problem`, `## Approach`, `## Findings` and what the Domain lists as open, for needs the change does not meet. Ask the developer where each goes: docs/architecture.md, an ADR, or the backlog. Wait for the answer: once the file is deleted, the need is gone.
-2. **Update docs/product.md**, in the format of `PRODUCT_FORMAT.md`: the users, domain, journeys, rules and words the change added, changed or removed. Take the domain from the change file's `## Domain` and the journeys from its `## Journeys`, and check both against what was built; where they differ, write what was built and tell the developer. Create the file if the project has none. Show the developer what changed in it.
-3. **Put each item under `## Later` on the backlog** with `/backlog`, one item each, unless docs/architecture.md already holds it.
-4. **Delete the change file and its mock-ups** in `changes/`, and commit.
+3. **Update docs/product.md**, in the format of `PRODUCT_FORMAT.md`: the users, domain, journeys, rules and words the change added, changed or removed. Take the domain from the change file's `## Domain` and the journeys from its `## Journeys`, and check both against what was built; where they differ, write what was built and tell the developer. Create the file if the project has none. Show the developer what changed in it.
+4. **Put each item under `## Later` on the backlog** with `/backlog`, one item each, unless docs/architecture.md already holds it.
+5. **Delete the change file and its mock-ups** in `changes/`, and commit.
 
 Then tell the developer the branch is ready to merge, without squashing: the change file and mock-ups are kept only in its history. Don't merge it yourself.
 
