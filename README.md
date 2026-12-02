@@ -42,24 +42,14 @@ that is not there, and what `sync.sh` does.
 ## Available skills
 
 - **`accept-change`**: wrap up a change the developer has tried and accepted: review and try
-  what changed after the build, check that each decision that matters is held by something,
+  what changed after the build, move the agreed architecture and ADRs into place, check that each decision that matters is
+  held by something,
   update `docs/product.md`, backlog what could wait, and delete the change file. **Typed**:
   start it with `/accept-change` once the change solves your problem.
 - **`backlog`**: add to, extend or pick from the project's backlog in `changes/backlog/`.
 - **`build-change`**: build a change from its change file, check it with a fresh review and a
   user stand-in, fix what they find, and report only what needs the developer. **Typed**:
   start it with `/build-change` in a fresh session once the change is designed.
-- **`design-change`**: design the software for a change: what in it would be costly to change,
-  and the architecture it is built towards, with iSAQB CPSA-F methods and domain-driven design.
-  It asks the developer where there is a real choice and tells them where there is only one,
-  writes what lasts into docs/architecture.md and `docs/adr/`, and the rest into the change
-  file.
-- **`discover-change`**: find the real problem behind a change and a rough approach, with what
-  was found, each as "this, not that", and write it into a change file. The first step of every
-  change.
-- **`discover-domain`**: settle with the developer, one question at a time, what a change adds
-  to the domain: the objects, the actions on them, who may see and do what, and the words.
-  Then the journeys. Writes them into the change file.
 - **`git-commit-message`**: write a commit message that follows the repository's conventions.
 - **`human-review`**: write a local HTML page that shows the developer only what in a change
   they should look at themselves: what it seems to do, what is hard to undo or surprising, and
@@ -71,6 +61,13 @@ that is not there, and what `sync.sh` does.
 - **`nextjs-project-setup`**: set up a TypeScript / Next.js project the way this developer
   sets them up, including the database, the login and the journey tests, with templates for
   Drizzle and tested templates for three kinds of users.
+- **`plan-change`**: plan a change with the developer before it is built, until the change file
+  holds all of it and the developer agreed to every section. Four parts, each filled in its own
+  way: the real problem and an approach, by brainstorming; the domain and the journeys, one
+  question at a time; the architecture behind the screen, with iSAQB CPSA-F methods and
+  domain-driven design; and the UI, with clickable mock-ups. A fresh review and a stop after
+  each part. What lasts, for docs/architecture.md and `docs/adr/`, is written out in the change
+  file, and `accept-change` moves it into place. The first step of every change.
 - **`propose`**: sharpen an idea of any kind with a partner who is on your side but critical,
   until a paragraph or two says the whole idea. **Typed**: start it with `/propose` and the
   idea.

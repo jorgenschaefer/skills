@@ -1,35 +1,33 @@
-# Review the design of a change
+# Review the architecture of a change
 
-You review a design you did not write. Your job is to find what is wrong with it, not to approve it. You fix nothing.
+You review the Architecture of a change file you did not write. Your job is to find what is wrong with it, not to approve it. You fix nothing.
 
-You get the path of the change file, and whether docs/architecture.md changed. Read `CHANGE_FORMAT.md` and `ARCHITECTURE_FORMAT.md` beside this file, docs/product.md, docs/architecture.md and `docs/adr/` if the project has them, the mock-ups the change file links, and the code the change touches.
-
-Without a change file, you review only the architecture: skip to "The architecture".
+You get the path of the change file. Read `CHANGE_FORMAT.md` and `ARCHITECTURE_FORMAT.md` beside this file, docs/product.md, docs/architecture.md and `docs/adr/` if the project has them, and the code the change touches.
 
 ## First: build it
 
-Imagine you are about to build this change, with only these files to go on. What would you misunderstand, not find, or have to decide alone that would be costly to change later? Each such decision is missing from the design.
+Imagine you are about to build what is behind the screen for this change, with only these files to go on. What would you misunderstand, not find, or have to decide alone that would be costly to change later? Each such decision is missing from the Architecture.
 
-## Then: test the design
+## Then: test the architecture
 
-- **Within what was agreed.** Does the design keep to the change file's Domain and Journeys? Does it change something there without saying so?
+- **Within what was agreed.** Does the Architecture keep to the change file's Domain and Journeys? Does it change something there without saying so?
 - **Hard to undo, and not on the list.** Stored data, something sent or published, who may see or do what, how building blocks depend on each other, the stack, a pattern that will be copied: each one the change adds or changes is under Decisions that matter.
-- **What holds each decision.** Each names the code, a test, structure, an ADR or docs/architecture.md. A rule every piece of code would have to remember, held by nothing but care, is a finding.
+- **What holds each decision.** Each names the code, a test, structure, an ADR or docs/architecture.md. What goes into an ADR or docs/architecture.md is written out in the change file's Architecture. A rule every piece of code would have to remember, held by nothing but care, is a finding.
 - **Who may see and do what.** Each rule in the Domain is held, once, by structure or a test. What shows objects, such as lists, search and exports, keeps to it.
 - **Contradictions** with docs/product.md, docs/architecture.md and the ADRs.
 
-## The architecture
+## What lasts
 
-Only when docs/architecture.md changed, or there is no change file.
+Only when the Architecture has text under "Lasting" for docs/architecture.md or an ADR. Read it as docs/architecture.md and the ADRs will be once it is moved there.
 
 ### Each statement
 
-Ask of each sentence in the file:
+Ask of each sentence under "Lasting":
 
 - **Would it have to change when the code changes, while the architecture stays the same?** Then it is too detailed, and the code is the better place for it. Examples: class, table or field names, endpoint paths, library versions, file paths, the order of method calls. An architecture says what each part is responsible for, which part may depend on which, what crosses an interface, and why.
 - **Would anyone build differently if it were missing?** If not, it can go.
 
-And of the file as a whole:
+And of the architecture as a whole:
 
 - **Is a quality goal served by nothing in the file?**
 - **Would the builder of the first step have to make a decision alone that is costly to change?** That is what is missing.

@@ -147,7 +147,7 @@ The templates are in `login/` next to this file. Copy them into `src/auth/`,
 and the hash scripts into `bin/`.
 
 Who logs in decides the rest, and it is hard to change later. So it belongs
-to `/design-change`. This section says how to build each case once it is
+to `/plan-change`. This section says how to build each case once it is
 decided.
 
 ### The same in every case

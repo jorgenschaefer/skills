@@ -29,8 +29,10 @@ has what each step changed. Two of them come up below:
 Since then the workflow was split into problem, domain, design and build
 (`docs/evidence/2026-11-28-eule-lagekarte.md`). `discover-change` got
 smaller, `discover-domain` is new, and `design-architecture` was merged
-into `design-change`. Line numbers below point at older versions of the
-skills.
+into `design-change`. Then `discover-change`, `discover-domain` and
+`design-change` became one skill, `plan-change`, with four parts: problem,
+domain, architecture and UI. Line numbers below point at older versions of
+the skills.
 
 ## How to work on this
 

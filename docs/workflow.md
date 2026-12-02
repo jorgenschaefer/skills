@@ -11,29 +11,34 @@ else is the agent's.
 ## The steps
 
 1. **Say what you want**, in plain words.
-2. **Discover the problem** (`discover-change` skill). Find the real problem
-   behind the request. Propose at least three rough approaches, the
-   simplest first, and agree on one. Write down what was found, each as "this,
-   not that", such as "Orte are global, not per Lage" or "on a phone
-   outdoors, not at a desk". Creates a branch for the change, unless the
-   developer wants it on the current one, and writes the change file on it.
-3. **Settle the domain** (`discover-domain` skill). Settle with the developer
-   what the change adds to the domain or changes in it: the objects, the
-   actions on them, who may see and do what, the bounded context each
-   belongs to, and the words. Then the journeys, as the actions a user
-   takes in order. One question at a time, each about one fact of the real
-   world, with a concrete case from the project and a suggestion. After
-   each answer, say back what is now settled. Writes the Domain and the
-   Journeys into the change file.
-4. **Design** (`design-change` skill). Design the software: what in this
-   change is costly to change, and the architecture it is built towards.
-   Ask the developer where there is a real choice, with options and a
-   recommendation. Where there is only one sensible option, tell them in
-   one line or a mock-up. Make every other decision without mentioning it.
-   Writes what still holds after the change into `docs/architecture.md` and
-   `docs/adr/`, and what is only for this change into the change file and
-   its mock-ups. Commits them before the build.
-5. **Build** (`build-change` skill), started by the developer in a fresh
+2. **Plan** (`plan-change` skill). Fill in the change file with the
+   developer, one part at a time, each in its own way:
+   - **The problem.** Find the real problem behind the request. Propose
+     at least three rough approaches, the simplest first, and agree on
+     one. Write down what was found, each as "this, not that", such as
+     "Orte are global, not per Lage" or "on a phone outdoors, not at a
+     desk".
+   - **The domain.** Settle what the change adds to the domain or changes
+     in it: the objects, the actions on them, who may see and do what, the
+     bounded context each belongs to, and the words. Then the journeys, as
+     the actions a user takes in order. One question at a time, each about
+     one fact of the real world, with a concrete case from the project and
+     a suggestion. After each answer, say back what is now settled.
+   - **The architecture.** Design what is behind the screen and costly to
+     change: the data, what is sent to other systems, how access is held,
+     the building blocks, and the architecture they are built towards.
+     Ask the developer where there is a real choice, with options and a
+     recommendation. Where there is only one sensible option, tell them in
+     one line. Make every other decision without mentioning it. What still
+     holds after the change, for `docs/architecture.md` and `docs/adr/`,
+     is written out in the change file too.
+   - **The UI.** Design what the user sees and does, where it is costly to
+     change: how they move through each journey, the pages, the design
+     system. Options are clickable mock-ups in the real page.
+
+   Creates a branch for the change, unless the developer wants it on the
+   current one, and commits the change file on it before the build.
+3. **Build** (`build-change` skill), started by the developer in a fresh
    session. Starts from the change file: the smallest thing that does the
    job, in the domain's words, with the tests the change file names and
    the project's checks green.
@@ -51,11 +56,12 @@ else is the agent's.
    Before trying the change, the developer can run `/human-review`:
    from the code alone, it shows what the change seems to do, what is hard
    to undo or surprising, and what to try. Then the developer tries the
-   change. If it does not solve their problem, back to step 2. If they
-   doubt the domain, back to step 3, before any code changes.
-6. **Accept** (`accept-change` skill), started by the developer once the
+   change. If it does not solve their problem, or they doubt the domain,
+   back to step 2, at the part it is about, before any code changes.
+4. **Accept** (`accept-change` skill), started by the developer once the
    change solves their problem. Reviews and tries the commits made after
-   the build, such as fixes from feedback. Checks that each decision that
+   the build, such as fixes from feedback. Moves the agreed architecture
+   and ADRs from the change file into place, word for word. Checks that each decision that
    matters is held by something that outlives the change file, and updates
    `docs/product.md` with the domain and the journeys. If the developer asks
    for a different behaviour here, it goes into the change file, and the
@@ -64,19 +70,19 @@ else is the agent's.
    The developer merges the branch. Merge without squashing: the change
    file and mock-ups are kept only in the branch's history.
 
-## A review and a stop after every step
+## A review and a stop after every part
 
-Steps 2 to 5 each end the same way. First, a reviewer in a fresh context
-reads what the step wrote and tries to find what is wrong with it. It gets
-the files, not the conversation, so it sees what the next step will see.
-Before the build, what was written is the developer's decisions: the skill
-fixes what is only form, and brings each finding about content to the
+Each part of the design, and the build, ends the same way. First, a
+reviewer in a fresh context reads what was written and tries to find what
+is wrong with it. It gets the files, not the conversation, so it sees what
+the next part will see. Before the build, what was written is the
+developer's decisions: the skill fixes what is only form, and brings each finding about content to the
 stop, with what it recommends. In the build, the builder fixes what it
 can, and brings only what needs the developer.
 
-Then the stop. The skill says what it found in a line or a few, and hands
-over to the next skill only after the developer confirms. Every change
-goes through steps 2, 3 and 4, even a trivial one. For a trivial change,
+Then the stop. The skill says what the part settled in a line or a few,
+and goes on to the next part only after the developer confirms. Every
+change goes through all three parts, even a trivial one. For a trivial change,
 each stop is a single line, such as "Domain: uses Einheit and its status as
 they are. Adds no object, action or access rule."
 
@@ -86,47 +92,58 @@ to settle here" is exactly the claim that went wrong in the Lagekarte run
 (`docs/evidence/2026-11-28-eule-lagekarte.md`, observation 1).
 
 The stops are worth more than the time they cost. If the problem was
-summed up wrongly, a handover without a stop runs two more skills on it.
+summed up wrongly, going on without a stop runs two more parts on it.
 Their output stays in the context, and the agent then adjusts its earlier
 claims instead of starting over.
 
-## How the steps before the build are split
+## How the plan is split
 
-The steps are split by who knows the answer.
+`plan-change` has one goal: a change file the builder can build from
+without guessing, and that the developer agreed to, section by section.
+A section is done when the developer has confirmed it, not when it is
+written. The parts are split by who knows the answer, and each is filled
+in its own way.
 
-- **`discover-change` finds the problem and the direction.** What are we
+- **The problem part finds the problem and the direction.** What are we
   solving, and which way do we go? It is brainstorming: it opens up
   options and lets the developer think.
-- **`discover-domain` settles the domain: the developer knows the answer.**
+- **The domain part settles the domain: the developer knows the answer.**
   These are facts about the real world, and the agent draws them out.
   Nothing here is about software, so the developer can judge each answer
   quickly. The reviewers cannot: they check against the change file, and
   if the change file holds a wrong model, so does the code.
-- **`design-change` designs the software: the agent proposes, and the
-  developer decides by cost.** The agent knows the options. The developer
-  chooses where a choice is costly to undo. The builder designs the rest.
+- **The architecture and UI parts design the software: the agent
+  proposes, and the developer decides by cost.** The agent knows the
+  options. The developer chooses where a choice is costly to undo. The
+  builder designs the rest. The two are split by how the developer judges
+  an option. Behind the screen, they judge it in words, by what it costs
+  to undo. On the screen, they judge it by looking at it and clicking
+  through it.
 
-The domain hands over to the design in three ways:
+The domain hands over to the software in three ways:
 
 - the bounded contexts become the building blocks;
 - who may see and do what becomes a security concept, held once in
   structure;
-- the journeys, as actions in order, become the interaction: which screens,
-  and what the user enters when.
+- the journeys, as actions in order, become the interaction in the UI
+  part: which screens, and what the user enters when.
 
-When the design finds that the domain is costly to build as settled, it
-goes back to the developer in the domain's words, not in tables.
+When the architecture finds that the domain is costly to build as settled, it
+goes back to the domain part, in the domain's words, not in tables. The
+parts are settled in order, because each rests on the one before, but a
+later part can always reopen an earlier one. When the UI needs something
+the architecture did not design, such as a draft that is stored, it goes
+back to the architecture part.
 
-Within the design, the line runs between costly and cheap to change, not
-between look, interaction and data:
+In both parts, the line runs between costly and cheap to change:
 
-| | Costly to change: `design-change` | Cheap to change: builder |
+| | Costly to change: `plan-change` | Cheap to change: builder |
 |---|---|---|
 | **Interaction** | how the user moves through the task, what they enter when, when things start and end | the order of two fields |
 | **Look** | the design system: components, type, colours, spacing | the colour of one button |
 | **Data** | where it lives, what past records mean, deleting | an internal name |
 
-A new app needs a design system, so `design-change` asks about it, with real
+A new app needs a design system, so the UI part asks about it, with real
 alternatives the developer can see, not ASCII. In an existing app, a
 completely new page is shown to the developer as a mock-up before it is
 built, even when there is nothing to ask. So "tell" has two forms: a line of
@@ -139,22 +156,29 @@ built towards. It is in `docs/architecture.md` in the project, with arc42
 headings, and follows iSAQB CPSA-F methods and domain-driven design. It
 serves maintainability, and the decisions that are hard to undo.
 
-The architecture grows change by change. `design-change` writes into it
-each decision that still holds after the change. It goes through the
+The architecture grows change by change. The architecture part writes each
+decision that still holds after the change into the change file's
+Architecture, as the exact text for `docs/architecture.md` or as a whole
+ADR. `accept-change` moves it into place word for word, once the change is
+built and accepted. Until then, the file and the ADRs plus that section are
+the target. So nothing lasting is written before it is built, and every
+part of a change, the architecture included, goes through one file. The
+architecture part goes through the
 questions in the order iSAQB teaches, because each rests on the ones before
 it, but visits only those the change touches. The first change of a new
 system goes through all of them: quality goals, context, strategy and
 stack, building blocks. A later change usually touches the building blocks
 and the concepts. The architecture is never finished: it has what has been
-decided so far, and what is still open. The developer can also start
-`design-change` without a change, to rethink the architecture as a whole.
+decided so far, and what is still open. To rethink the architecture as a
+whole, the developer starts a change whose problem is what no longer
+fits.
 
-The bounded contexts come from the domain: `discover-domain` says which
+The bounded contexts come from the domain: the domain part says which
 context each object and action of a change belongs to. When something fits
 no context, the design changes the architecture. A small app has one
 context and says nothing about it.
 
-When step 4 changes the file, its reviewer looks above all for detail
+When a change changes the architecture, the architecture part's reviewer looks above all for detail
 that will go out of date as the code moves on, but also for gaps and
 against what iSAQB CPSA-F teaches.
 
@@ -176,8 +200,8 @@ file. Its format is in `accept-change/PRODUCT_FORMAT.md`.
 
 The change file holds what was agreed for one change, and is deleted when the
 change is done. Its format, and which skill writes which section, are in
-`discover-change/CHANGE_FORMAT.md`. What holds each decision after the
-change file is gone is in `design-change/SKILL.md`, under "Recording them".
+`plan-change/CHANGE_FORMAT.md`. What holds each decision after the
+change file is gone is in `plan-change/DECISIONS.md`, under "Recording them".
 
 There is no rule about test-driven development or coverage. In the first run
 the bugs that mattered were the cases nobody had in mind, and such rules test

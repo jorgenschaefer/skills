@@ -28,9 +28,17 @@ Open: <what is not settled yet>
 <Who does it, the actions they take in order, and what they see at the
 end. For a changed one: which steps change, and how.>
 
-## Design
-<What is costly to change: how the user moves through the task, the design
-system, the data. Links to the mock-ups in changes/.>
+## Architecture
+<What is costly to change behind the screen: the data, what is sent to other
+systems, how access is held, the building blocks.>
+### Lasting
+<What the change adds to docs/architecture.md or changes in it, as the exact
+text, under the heading it goes to. Each new ADR in full, with the number of
+the ADR it replaces. Left out when the change touches neither.>
+
+## UI
+<What is costly to change on the screen: how the user moves through each
+journey, the pages, the design system. Links to the mock-ups in changes/.>
 
 ## Decisions that matter
 - <the decision> - held by <the code | a test of what | structure: what | docs/adr/NNNN-<slug>.md | docs/architecture.md>
@@ -39,27 +47,28 @@ system, the data. Links to the mock-ups in changes/.>
 - <what was named but belongs to a later change> (sure | maybe)
 ```
 
-`discover-change` writes Problem, Approach, Findings and Later.
-`discover-domain` writes Domain and Journeys, and adds to Later.
-`design-change` adds Design and Decisions that matter: every decision it
-told or asked, each with what holds it after the change file is gone.
+`plan-change` writes it in four parts. The problem part writes Problem,
+Approach, Findings and Later. The domain part writes Domain and Journeys,
+and adds to Later. The architecture part writes Architecture, and the UI
+part writes UI. Both add to Decisions that matter: every decision they told
+or asked, each with what holds it after the change file is gone.
 
-Each section is written, even when a step found nothing. It then states
+Each section is written, even when a part found nothing. It then states
 the claim the developer confirmed, in a line, such as "None: uses the workout
 and its sets as they are." The builder reads the claims, and the
 reviewers can question them.
 
 **Findings** holds what was found while discovering the problem, each
-as the finding and the assumption it replaces. `/discover-domain` builds on
+as the finding and the assumption it replaces. The domain part builds on
 findings about the real world, such as "exercises are shared by all
-athletes, not kept per athlete", and `/design-change` on those about
+athletes, not kept per athlete", and the architecture and UI parts on those about
 qualities, such as "on a phone in the gym, not at a desk". It also holds
 constraints, such as "shifts come from the rota system, not a list of our
 own". Any step that hears of a constraint adds it here.
 
 **Later** holds what was named but belongs to a later change: later goals,
 parts of the domain, and what could wait. Mark what the developer called
-sure or maybe. `/design-change` allows for what shapes a decision now, and
+sure or maybe. The architecture part allows for what shapes a decision now, and
 `accept-change` puts the rest on the backlog.
 
 **Domain** uses the words of docs/product.md, and says only what the change
@@ -68,3 +77,10 @@ adds or changes. Nothing in it is about tables, screens or code.
 **Journeys** use the words and the level of docs/product.md: the way it goes
 when nothing fails, as the actions of the Domain section, without screens
 or fields. `accept-change` moves them, and the Domain, into docs/product.md.
+
+**Lasting**, under Architecture, holds what will still hold after the
+change, as the developer agreed it. Until the change is accepted,
+docs/architecture.md and the ADRs plus this text are the target the change
+is built towards.
+`accept-change` moves the text into docs/architecture.md and `docs/adr/`
+word for word.
