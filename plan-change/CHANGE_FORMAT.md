@@ -32,13 +32,13 @@ end. For a changed one: which steps change, and how.>
 <What is costly to change behind the screen: the data, what is sent to other
 systems, how access is held, the building blocks.>
 ### Lasting
-<What the change adds to docs/architecture.md or changes in it, as the exact
-text, under the heading it goes to. Each new ADR in full, with the number of
-the ADR it replaces. Left out when the change touches neither.>
+<What still holds after the change. See below.>
 
 ## UI
 <What is costly to change on the screen: how the user moves through each
 journey, the pages, the design system. Links to the mock-ups in changes/.>
+### Lasting
+<What still holds after the change. See below.>
 
 ## Decisions that matter
 - <the decision> - held by <the code | a test of what | structure: what | docs/adr/NNNN-<slug>.md | docs/architecture.md>
@@ -78,9 +78,11 @@ adds or changes. Nothing in it is about tables, screens or code.
 when nothing fails, as the actions of the Domain section, without screens
 or fields. `accept-change` moves them, and the Domain, into docs/product.md.
 
-**Lasting**, under Architecture, holds what will still hold after the
-change, as the developer agreed it. Until the change is accepted,
-docs/architecture.md and the ADRs plus this text are the target the change
-is built towards.
-`accept-change` moves the text into docs/architecture.md and `docs/adr/`
-word for word.
+**Lasting**, under Architecture and under UI, holds what will still hold
+after the change, as the developer agreed it. Each section of
+docs/architecture.md that the change adds or changes is given in full,
+under its heading. Each new ADR is given in full, numbered `NNNN`, with the
+number of the ADR it replaces. Leave a Lasting out when the part has
+nothing that lasts. `build-change` makes docs/architecture.md and
+`docs/adr/` match each Lasting, word for word, before it builds anything,
+and gives each new ADR its number.

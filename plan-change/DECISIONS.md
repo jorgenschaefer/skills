@@ -45,9 +45,9 @@ Don't ask about a decision the developer's answers have already made. But when y
 
 ## Recording them
 
-Write each decision into the change file as soon as the developer makes it, so a session that ends early loses nothing. Write nothing outside `changes/`: what lasts is moved into place by `/accept-change`, once the change is built and accepted.
+Write each decision into the change file as soon as the developer makes it, so a session that ends early loses nothing. Write nothing outside `changes/`: `/build-change` moves what lasts into place.
 
-- **Still holds after this change**: the change file's Architecture, under `### Lasting`. For docs/architecture.md, write the exact text to add or replace, under the heading of `ARCHITECTURE_FORMAT.md` it goes to. For an ADR, a choice between real options such as the stack or a vendor, write the whole ADR in the format of `ADR_FORMAT.md`, and the number of the ADR it replaces, if any. Write it as the developer agreed it: it is moved word for word.
+- **Still holds after this change**: the `### Lasting` of the part's own section, Architecture or UI. For docs/architecture.md, write each section the change adds or changes in full, under its heading from `ARCHITECTURE_FORMAT.md`. For an ADR, a choice between real options such as the stack, a vendor or the design system, write the whole ADR in the format of `ADR_FORMAT.md`, numbered `NNNN`, and the number of the ADR it replaces, if any. Write it as the developer agreed it: it is moved word for word.
 - **Only for this change**: the part's own section of the change file, Architecture or UI, and Decisions that matter, in the format of `CHANGE_FORMAT.md`, and the mock-ups. Save each mock-up in `changes/`, next to the change file and named after it: `changes/YYYY-MM-DD-<slug>-<what>.html`. Not in the chat or a scratch directory: the builder will not see those.
 
 Under Decisions that matter, list every decision you told or asked, including those that last.

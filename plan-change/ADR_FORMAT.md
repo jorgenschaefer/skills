@@ -2,7 +2,8 @@
 
 `docs/adr/NNNN-<slug>.md`, one file per decision that would be hard to undo.
 Numbers have four digits, go up by one from the highest that exists, and are
-never reused. The slug states the decision, such as
+never reused. In a change file, write `NNNN`: the build gives the number,
+because another change may take the next one first. The slug states the decision, such as
 `0003-reminder-emails-go-to-members.md`.
 
 A decision gets a file only if it would be costly to undo and the code does

@@ -14,9 +14,11 @@ The change file is in `changes/`: the one the developer names, or the only one t
 
 If the project has docs/product.md, read it. Use its words, in the code and on the screen. A new word the user sees that neither docs/product.md nor the change file's Domain has is one to check with the developer.
 
-If the project has docs/architecture.md, read it too, with what the change file's `### Lasting` adds or changes in it. Build towards both, in its words, and keep to its rules. Where the change should depart from it, ask the developer before you build it: either the build changes, or the architecture does.
+If the project has docs/architecture.md, read it too. Build towards it, in its words, and keep to its rules. Where the change should depart from it, ask the developer before you build it: either the build changes, or the architecture does.
 
 Build on the branch the change file was committed on.
+
+**First, put what lasts in place.** Make docs/architecture.md and `docs/adr/` match each `### Lasting` in the change file, word for word: replace each section of docs/architecture.md it gives, add each ADR, and delete each ADR it replaces. Give each new ADR the next free number, in its file name and in the change file. Commit this on its own. The developer agreed to that text, so don't reword it. Where you can't build it as written, ask the developer.
 
 ## 2. Build
 
@@ -49,7 +51,7 @@ Not what you fixed, and not what went well: the developer reads every line, and 
 
 **Question what the developer says, at any step.** It may not be thought through. When something they say adds complexity or makes the task harder than it needs to be, say so, name the simpler way, and ask whether they meant it. Ask once; then the developer decides.
 
-Add what the developer settles to `## Decisions that matter` in the change file, with what holds it: the code, a test, structure, or an ADR for what the code cannot show. Write an ADR out in full under `### Lasting`, where `/accept-change` finds it. Build the test or the structure, and commit.
+Add what the developer settles to `## Decisions that matter` in the change file, with what holds it: the code, a test, structure, or an ADR for what the code cannot show. Build the test, the structure or the ADR, and commit.
 
 When the code changes after the report, from the developer's answers or their feedback, run `/review-change` and `/try-change` once more on what changed since their last round. Fix what they find, and report as in step 5.
 

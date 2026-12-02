@@ -42,8 +42,7 @@ that is not there, and what `sync.sh` does.
 ## Available skills
 
 - **`accept-change`**: wrap up a change the developer has tried and accepted: review and try
-  what changed after the build, move the agreed architecture and ADRs into place, check that each decision that matters is
-  held by something,
+  what changed after the build, check that each decision that matters is held by something,
   update `docs/product.md`, backlog what could wait, and delete the change file. **Typed**:
   start it with `/accept-change` once the change solves your problem.
 - **`backlog`**: add to, extend or pick from the project's backlog in `changes/backlog/`.
@@ -67,7 +66,7 @@ that is not there, and what `sync.sh` does.
   question at a time; the architecture behind the screen, with iSAQB CPSA-F methods and
   domain-driven design; and the UI, with clickable mock-ups. A fresh review and a stop after
   each part. What lasts, for docs/architecture.md and `docs/adr/`, is written out in the change
-  file, and `accept-change` moves it into place. The first step of every change.
+  file, and `build-change` moves it into place. The first step of every change.
 - **`propose`**: sharpen an idea of any kind with a partner who is on your side but critical,
   until a paragraph or two says the whole idea. **Typed**: start it with `/propose` and the
   idea.

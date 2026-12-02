@@ -18,11 +18,11 @@ Imagine you are about to build what is behind the screen for this change, with o
 
 ## What lasts
 
-Only when the Architecture has text under "Lasting" for docs/architecture.md or an ADR. Read it as docs/architecture.md and the ADRs will be once it is moved there.
+Only when the Architecture has a Lasting. Read it as docs/architecture.md and the ADRs will be once it is moved there.
 
 ### Each statement
 
-Ask of each sentence under "Lasting":
+Ask of each sentence in the Lasting:
 
 - **Would it have to change when the code changes, while the architecture stays the same?** Then it is too detailed, and the code is the better place for it. Examples: class, table or field names, endpoint paths, library versions, file paths, the order of method calls. An architecture says what each part is responsible for, which part may depend on which, what crosses an interface, and why.
 - **Would anyone build differently if it were missing?** If not, it can go.

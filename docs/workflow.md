@@ -36,10 +36,13 @@ else is the agent's.
      change: how they move through each journey, the pages, the design
      system. Options are clickable mock-ups in the real page.
 
-   Creates a branch for the change, unless the developer wants it on the
-   current one, and commits the change file on it before the build.
+   Creates a branch for the change from the default branch, or asks
+   whether the change belongs on the current one. Commits each part once
+   the developer confirms it.
 3. **Build** (`build-change` skill), started by the developer in a fresh
-   session. Starts from the change file: the smallest thing that does the
+   session. First makes `docs/architecture.md` and `docs/adr/` match what
+   the change file says will last, word for word. Then builds from the
+   change file: the smallest thing that does the
    job, in the domain's words, with the tests the change file names and
    the project's checks green.
 
@@ -60,8 +63,7 @@ else is the agent's.
    back to step 2, at the part it is about, before any code changes.
 4. **Accept** (`accept-change` skill), started by the developer once the
    change solves their problem. Reviews and tries the commits made after
-   the build, such as fixes from feedback. Moves the agreed architecture
-   and ADRs from the change file into place, word for word. Checks that each decision that
+   the build, such as fixes from feedback. Checks that each decision that
    matters is held by something that outlives the change file, and updates
    `docs/product.md` with the domain and the journeys. If the developer asks
    for a different behaviour here, it goes into the change file, and the
@@ -72,7 +74,7 @@ else is the agent's.
 
 ## A review and a stop after every part
 
-Each part of the design, and the build, ends the same way. First, a
+Each part of the plan, and the build, ends the same way. First, a
 reviewer in a fresh context reads what was written and tries to find what
 is wrong with it. It gets the files, not the conversation, so it sees what
 the next part will see. Before the build, what was written is the
@@ -82,7 +84,7 @@ can, and brings only what needs the developer.
 
 Then the stop. The skill says what the part settled in a line or a few,
 and goes on to the next part only after the developer confirms. Every
-change goes through all three parts, even a trivial one. For a trivial change,
+change goes through all four parts, even a trivial one. For a trivial change,
 each stop is a single line, such as "Domain: uses Einheit and its status as
 they are. Adds no object, action or access rule."
 
@@ -157,12 +159,12 @@ headings, and follows iSAQB CPSA-F methods and domain-driven design. It
 serves maintainability, and the decisions that are hard to undo.
 
 The architecture grows change by change. The architecture part writes each
-decision that still holds after the change into the change file's
-Architecture, as the exact text for `docs/architecture.md` or as a whole
-ADR. `accept-change` moves it into place word for word, once the change is
-built and accepted. Until then, the file and the ADRs plus that section are
-the target. So nothing lasting is written before it is built, and every
-part of a change, the architecture included, goes through one file. The
+decision that still holds after the change into the change file, as whole
+sections for `docs/architecture.md` or as whole ADRs. `build-change` moves
+them into place word for word before it builds anything. So every part of
+the plan, the architecture included, goes through one file and one stop
+per part, and the builder, the reviewer and the user stand-in then read the
+architecture where it always is. The
 architecture part goes through the
 questions in the order iSAQB teaches, because each rests on the ones before
 it, but visits only those the change touches. The first change of a new
