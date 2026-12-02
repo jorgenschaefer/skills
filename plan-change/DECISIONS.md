@@ -45,12 +45,12 @@ Don't ask about a decision the developer's answers have already made. But when y
 
 ## Recording them
 
-Write each decision into the change file as soon as the developer makes it, so a session that ends early loses nothing. Write nothing outside `changes/`: `/build-change` moves what lasts into place.
+Write each decision where it still holds, as soon as the developer makes it, so a session that ends early loses nothing. Commit it with the change file after the stop, once the developer confirms.
 
-- **Still holds after this change**: the `### Lasting` of the part's own section, Architecture or UI. For docs/architecture.md, write each section the change adds or changes in full, under its heading from `ARCHITECTURE_FORMAT.md`. For an ADR, a choice between real options such as the stack, a vendor or the design system, write the whole ADR in the format of `ADR_FORMAT.md`, numbered `NNNN`, and the number of the ADR it replaces, if any. Write it as the developer agreed it: it is moved word for word.
+- **Still holds after this change**: docs/architecture.md, in the format of `ARCHITECTURE_FORMAT.md`, or an ADR for a choice between real options, such as the stack, a vendor or the design system. Write each ADR as `docs/adr/NNNN-<slug>.md`, in the format of `ADR_FORMAT.md`. If it replaces a recorded decision, delete that file in the same change.
 - **Only for this change**: the part's own section of the change file, Architecture or UI, and Decisions that matter, in the format of `CHANGE_FORMAT.md`, and the mock-ups. Save each mock-up in `changes/`, next to the change file and named after it: `changes/YYYY-MM-DD-<slug>-<what>.html`. Not in the chat or a scratch directory: the builder will not see those.
 
-Under Decisions that matter, list every decision you told or asked, including those that last.
+Under Decisions that matter, list every decision you told or asked, including those that went into docs/architecture.md or an ADR.
 
 The change file is deleted when the change is done, so each decision also needs something that holds it afterwards:
 
@@ -59,3 +59,9 @@ The change file is deleted when the change is done, so each decision also needs 
 - **Structure** holds a rule every piece of code would otherwise have to remember. Name it in the change file; the builder builds it. Don't settle for "every route checks the login"; decide that the login is checked once, for all routes.
 - **An ADR** holds what the code cannot show: a hosting provider, a vendor contract, a promise made to a partner, a rule such as "this email never goes to third parties".
 - **docs/architecture.md** holds a rule about the structure that no check can hold. `/review-change` checks the code against it.
+
+## Look out for
+
+Earlier changes missed these. They are a start, not the limit, and not a list of questions to ask: each one is only on your list if it has a cost to undo in this change.
+
+- **When each thing the user works on starts and ends**, who decides it, and what happens to what arrives after the end. It shapes the data as much as the screens.

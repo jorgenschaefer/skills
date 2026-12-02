@@ -18,8 +18,6 @@ If the project has docs/architecture.md, read it too. Build towards it, in its w
 
 Build on the branch the change file was committed on.
 
-**First, put what lasts in place.** Make docs/architecture.md and `docs/adr/` match each `### Lasting` in the change file, word for word: replace each section of docs/architecture.md it gives, add each ADR, and delete each ADR it replaces. Give each new ADR the next free number, in its file name and in the change file. Commit this on its own. The developer agreed to that text, so don't reword it. Where you can't build it as written, ask the developer.
-
 ## 2. Build
 
 Build the smallest thing that does the job, in the domain's words, with the project's checks green.
@@ -51,7 +49,7 @@ Not what you fixed, and not what went well: the developer reads every line, and 
 
 **Question what the developer says, at any step.** It may not be thought through. When something they say adds complexity or makes the task harder than it needs to be, say so, name the simpler way, and ask whether they meant it. Ask once; then the developer decides.
 
-Add what the developer settles to `## Decisions that matter` in the change file, with what holds it: the code, a test, structure, or an ADR for what the code cannot show. Build the test, the structure or the ADR, and commit.
+Add what the developer settles to `## Decisions that matter` in the change file, with what holds it: the code, a test, structure, or an ADR in `docs/adr/` for what the code cannot show. Build the test, the structure or the ADR, and commit.
 
 When the code changes after the report, from the developer's answers or their feedback, run `/review-change` and `/try-change` once more on what changed since their last round. Fix what they find, and report as in step 5.
 
@@ -64,3 +62,4 @@ A start, not the limit.
 - **A fixed bug that broke something under `## Decisions that matter`.** Show it in the report in one line, although it is fixed: the developer will want to try that part themselves.
 - **A cheap question that needs the developer's knowledge of the domain.** Ask it, and say that it is cheap.
 - **A change too large for one reviewer to read closely**, such as the first part of a new system. Run one `/review-change` per area at the same time, such as the server's domain logic, its HTTP layer and the client. Tell each which area is its own, and to read the others only where they meet it.
+- **A change with nothing a user can try**, such as one that only changes the architecture. Build the checks that its new rules name, and run `/review-change`. Skip `/try-change`, and say so in the report.

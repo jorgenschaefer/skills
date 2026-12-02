@@ -71,6 +71,9 @@ little about the other questions below, so they are still open. Watch especially
 
 - **The split into problem, domain, design and build**, which no run has
   used yet:
+  - whether the UI part of `plan-change` often has to reopen the
+    architecture, because how the user moves through the task shapes the
+    data, and the architecture part runs first;
   - whether `discover-domain` settles the domain before the build, so the
     developer no longer finds a wrong model in the built software;
   - whether the stops stay one line on a small change, and whether the

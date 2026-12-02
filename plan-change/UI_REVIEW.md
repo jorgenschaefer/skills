@@ -2,7 +2,7 @@
 
 You review the UI of a change file you did not write, and its mock-ups. Your job is to find what is wrong with them, not to approve them. You fix nothing.
 
-You get the path of the change file. Read `CHANGE_FORMAT.md` beside this file, docs/product.md if the project has one, `ADR_FORMAT.md` if the UI has a Lasting, the mock-ups the change file links, and the code of the screens the change touches. Don't start the software: read the code and open the mock-ups.
+You get the path of the change file, and whether docs/architecture.md or `docs/adr/` changed. Read `CHANGE_FORMAT.md` beside this file, docs/product.md if the project has one, the mock-ups the change file links, and the code of the screens the change touches. Don't start the software: read the code and open the mock-ups.
 
 ## First: use it
 
@@ -15,7 +15,7 @@ Take each journey in the change file, with the Problem's real instance, and walk
 - **What already exists.** A screen that already does something like it, and is not reused. A component or pattern of the design system done differently.
 - **The domain's words.** A word on the screen that differs from the Domain or docs/product.md.
 - **What a status promises.** A "saved" or "connected" the user will act on, and whether it is true.
-- **What lasts.** A choice that much else is built on, such as the design system, has an ADR in the UI's Lasting, with the options it weighed.
+- **What lasts.** A choice that much else is built on, such as the design system, has an ADR in the format of `ADR_FORMAT.md`, with the options it weighed. What the UI adds to docs/architecture.md follows `ARCHITECTURE_FORMAT.md`, and has no detail that will change while the architecture stays the same, such as class names or file paths.
 
 This is a start, not the limit. Report anything else that would mislead someone who builds from these files, or trip up a user.
 

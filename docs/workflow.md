@@ -30,8 +30,8 @@ else is the agent's.
      Ask the developer where there is a real choice, with options and a
      recommendation. Where there is only one sensible option, tell them in
      one line. Make every other decision without mentioning it. What still
-     holds after the change, for `docs/architecture.md` and `docs/adr/`,
-     is written out in the change file too.
+     holds after the change goes into `docs/architecture.md` and
+     `docs/adr/`, and the rest into the change file.
    - **The UI.** Design what the user sees and does, where it is costly to
      change: how they move through each journey, the pages, the design
      system. Options are clickable mock-ups in the real page.
@@ -40,9 +40,7 @@ else is the agent's.
    whether the change belongs on the current one. Commits each part once
    the developer confirms it.
 3. **Build** (`build-change` skill), started by the developer in a fresh
-   session. First makes `docs/architecture.md` and `docs/adr/` match what
-   the change file says will last, word for word. Then builds from the
-   change file: the smallest thing that does the
+   session. Starts from the change file: the smallest thing that does the
    job, in the domain's words, with the tests the change file names and
    the project's checks green.
 
@@ -78,8 +76,8 @@ Each part of the plan, and the build, ends the same way. First, a
 reviewer in a fresh context reads what was written and tries to find what
 is wrong with it. It gets the files, not the conversation, so it sees what
 the next part will see. Before the build, what was written is the
-developer's decisions: the skill fixes what is only form, and brings each finding about content to the
-stop, with what it recommends. In the build, the builder fixes what it
+developer's decisions: the skill fixes what is only form, and brings each
+finding about content to the stop, with what it recommends. In the build, the builder fixes what it
 can, and brings only what needs the developer.
 
 Then the stop. The skill says what the part settled in a line or a few,
@@ -158,15 +156,11 @@ built towards. It is in `docs/architecture.md` in the project, with arc42
 headings, and follows iSAQB CPSA-F methods and domain-driven design. It
 serves maintainability, and the decisions that are hard to undo.
 
-The architecture grows change by change. The architecture part writes each
-decision that still holds after the change into the change file, as whole
-sections for `docs/architecture.md` or as whole ADRs. `build-change` moves
-them into place word for word before it builds anything. So every part of
-the plan, the architecture included, goes through one file and one stop
-per part, and the builder, the reviewer and the user stand-in then read the
-architecture where it always is. The
-architecture part goes through the
-questions in the order iSAQB teaches, because each rests on the ones before
+The architecture grows change by change. The architecture and UI parts
+write each decision that still holds after the change into it and into
+`docs/adr/`, on the change's branch. They commit it with the change file
+after the stop, so nothing lands before the developer confirms it. The
+architecture part goes through the questions in the order iSAQB teaches, because each rests on the ones before
 it, but visits only those the change touches. The first change of a new
 system goes through all of them: quality goals, context, strategy and
 stack, building blocks. A later change usually touches the building blocks

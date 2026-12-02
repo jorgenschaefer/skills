@@ -25,6 +25,6 @@ Then tell the developer the branch is ready to merge, without squashing: the cha
 
 A start, not the limit.
 
-- **The developer asks for a different behaviour.** Then the change is not ready to accept. Don't build it in this session. Write what they want into the change file and commit it. If it changes the domain or is hard to undo, run `/plan-change` on that part. Then tell them to start `/build-change` in a fresh session.
+- **The developer asks for a different behaviour.** Then the change is not ready to accept. Don't build it in this session. Run `/plan-change` with what they want: it takes up the part it touches, and commits after its stop. Then tell them to start `/build-change` in a fresh session.
 - **A project with code but no docs/product.md.** Write the whole file, not only this change: read the code, the tests and the git history, including the change files deleted there. Write the domain too: the objects, actions and who may see and do what that the code shows. Mark what you guessed, and have the developer correct it.
 - **The domain's words in another file**, such as `UBIQUITOUS_LANGUAGE.md` or the glossary of docs/architecture.md. Move them to docs/product.md and delete the old place, so there is only one list of words.

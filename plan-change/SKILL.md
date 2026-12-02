@@ -35,14 +35,14 @@ Read docs/product.md, docs/architecture.md and `docs/adr/`, if the project has t
 
 If you are on the default branch, start with the problem. Create a branch from the default branch, named after the change file's slug, before you write the change file.
 
-If you are on another branch, look in `changes/` for a change file. If there is one, it is this change: read it and continue in it, at the part the developer's request is about, or else at the first part that is not in the committed change file. Never write a second change file on a branch. If there is none, ask the developer whether this change belongs on this branch.
+If you are on another branch, look in `changes/` for a change file. If the request is about that change, continue in it: at the part the request is about, or else at the first part that is not committed yet. Text of a part that is written but not committed is a draft: start the part from it, and confirm it at the stop. If the request is about something else, ask the developer whether it belongs on this branch, or on the backlog. Never write a second change file on a branch.
 
 ## Each part ends the same way
 
-1. **Write** the part's sections into the change file.
-2. **Have them reviewed in a fresh context**: start a subagent with the text of the part's review file as its prompt: `PROBLEM_REVIEW.md`, `DOMAIN_REVIEW.md`, `ARCHITECTURE_REVIEW.md` or `UI_REVIEW.md`. Give it the path of the change file. Don't give it this conversation or your view of the change: it is there to see what a reader sees. Fix what is only form yourself. Keep each finding about content for the stop.
+1. **Write** the part's sections into the change file, and, in the architecture and UI parts, what lasts into docs/architecture.md and `docs/adr/`.
+2. **Have them reviewed in a fresh context**: start a subagent with the text of the part's review file as its prompt: `PROBLEM_REVIEW.md`, `DOMAIN_REVIEW.md`, `ARCHITECTURE_REVIEW.md` or `UI_REVIEW.md`. Give it the path of the change file, the path of this skill's directory, where the files it names are, and whether docs/architecture.md or `docs/adr/` changed. Don't give it this conversation or your view of the change: it is there to see what a reader sees. Fix what is only form yourself. Keep each finding about content for the stop.
 3. **Stop.** Tell the developer what the part settled, as a claim they can object to: the part's file says what goes into it. Then put each finding of the review to them, with what you recommend. Write what they correct into the change file.
-4. **Commit** the change file, and the mock-ups if there are any, on the change's branch, once the developer confirms. So the committed change file holds only confirmed parts, and a later session knows where to continue. Then go on to the next part.
+4. **Commit** the change file, the mock-ups, and docs/architecture.md and `docs/adr/` if the part changed them, on the change's branch, once the developer confirms. So the branch holds only confirmed parts, and a later session knows where to continue. Then go on to the next part.
 
 **Question what the developer says, in every part.** It may not be thought through. When something they say adds complexity or makes the task harder than it needs to be, say so, name the simpler way, and ask whether they meant it. Ask once; then the developer decides.
 
@@ -55,5 +55,4 @@ Tell the developer what to set up first, if anything, and to start the build in 
 A start, not the limit.
 
 - **Coming back after a build**, because the try did not solve the developer's problem or they doubt a word or an object. Read the code as built, and take up the part their doubt is about, before any code changes. Don't rebuild after one answer. A later part is settled again only where what it settled changes. Otherwise its stop is one line, such as "Architecture: unchanged."
-- **Nothing to build but the architecture**, such as when the developer rethinks it as a whole. The build still moves the text into place and builds the checks that its rules name.
 - **A backlog item.** Its body is what someone found, sometimes with a fix they had in mind. It is a request, not an agreed approach: start with the problem, and look for the simplest approach, such as changing one value.

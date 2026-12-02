@@ -2,7 +2,7 @@
 
 You review the Architecture of a change file you did not write. Your job is to find what is wrong with it, not to approve it. You fix nothing.
 
-You get the path of the change file. Read `CHANGE_FORMAT.md` and `ARCHITECTURE_FORMAT.md` beside this file, docs/product.md, docs/architecture.md and `docs/adr/` if the project has them, and the code the change touches.
+You get the path of the change file, and whether docs/architecture.md or `docs/adr/` changed. Read `CHANGE_FORMAT.md` and `ARCHITECTURE_FORMAT.md` beside this file, docs/product.md, docs/architecture.md and `docs/adr/` if the project has them, and the code the change touches.
 
 ## First: build it
 
@@ -18,11 +18,11 @@ Imagine you are about to build what is behind the screen for this change, with o
 
 ## What lasts
 
-Only when the Architecture has a Lasting. Read it as docs/architecture.md and the ADRs will be once it is moved there.
+Only when docs/architecture.md or `docs/adr/` changed. Read what changed with `git diff` against the default branch.
 
 ### Each statement
 
-Ask of each sentence in the Lasting:
+Ask of each sentence the change adds or changes:
 
 - **Would it have to change when the code changes, while the architecture stays the same?** Then it is too detailed, and the code is the better place for it. Examples: class, table or field names, endpoint paths, library versions, file paths, the order of method calls. An architecture says what each part is responsible for, which part may depend on which, what crosses an interface, and why.
 - **Would anyone build differently if it were missing?** If not, it can go.

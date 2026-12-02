@@ -35,7 +35,6 @@ End with every decision on the list, told or asked, one line each, and the mock-
 
 Earlier changes missed these. They are a start, not the limit, and not a list of questions to ask: each one is only on your list if it has a cost to undo in this change.
 
-- **When each thing the user works on starts and ends**, who decides it, and what happens to what arrives after the end.
 - **What a status shown to the user promises**, such as "connected" or "saved". Users act on it.
 - **A new project.** A design system is always on the list if it has screens: ask about it with mock-ups of components, type, colours and spacing.
 - **A completely new page in an existing app.** Show it as a mock-up before it is built, even when there is nothing to ask.

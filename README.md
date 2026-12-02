@@ -65,8 +65,8 @@ that is not there, and what `sync.sh` does.
   way: the real problem and an approach, by brainstorming; the domain and the journeys, one
   question at a time; the architecture behind the screen, with iSAQB CPSA-F methods and
   domain-driven design; and the UI, with clickable mock-ups. A fresh review and a stop after
-  each part. What lasts, for docs/architecture.md and `docs/adr/`, is written out in the change
-  file, and `build-change` moves it into place. The first step of every change.
+  each part, and each part is committed only once the developer confirms it. The first step
+  of every change.
 - **`propose`**: sharpen an idea of any kind with a partner who is on your side but critical,
   until a paragraph or two says the whole idea. **Typed**: start it with `/propose` and the
   idea.
