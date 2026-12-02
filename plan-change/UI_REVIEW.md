@@ -2,7 +2,7 @@
 
 You review the UI of a change file you did not write, and its mock-ups. Your job is to find what is wrong with them, not to approve them. You fix nothing.
 
-You get the path of the change file, and whether docs/architecture.md or `docs/adr/` changed. Read `CHANGE_FORMAT.md` beside this file, docs/product.md if the project has one, the mock-ups the change file links, and the code of the screens the change touches. Don't start the software: read the code and open the mock-ups.
+You get the path of the change file, and the path of the directory these files are in, and the path of each file outside `changes/` that this part changed, such as a new ADR. Read `CHANGE_FORMAT.md` there, and `ADR_FORMAT.md` and `ARCHITECTURE_FORMAT.md` if this part changed files outside `changes/`. Read docs/product.md if the project has one, the mock-ups the change file links, and the code of the screens the change touches. Don't start the software: read the code and open the mock-ups.
 
 ## First: use it
 

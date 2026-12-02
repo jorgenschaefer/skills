@@ -64,8 +64,8 @@ else is the agent's.
    the build, such as fixes from feedback. Checks that each decision that
    matters is held by something that outlives the change file, and updates
    `docs/product.md` with the domain and the journeys. If the developer asks
-   for a different behaviour here, it goes into the change file, and the
-   build starts again in a fresh session. What comes later goes to the
+   for a different behaviour here, it goes back to step 2, at the part it
+   touches, and the build starts again in a fresh session. What comes later goes to the
    backlog, and the change file and its mock-ups are deleted and committed.
    The developer merges the branch. Merge without squashing: the change
    file and mock-ups are kept only in the branch's history.
@@ -171,7 +171,7 @@ fits.
 
 The bounded contexts come from the domain: the domain part says which
 context each object and action of a change belongs to. When something fits
-no context, the design changes the architecture. A small app has one
+no context, the architecture part changes the architecture. A small app has one
 context and says nothing about it.
 
 When a change changes the architecture, the architecture part's reviewer looks above all for detail

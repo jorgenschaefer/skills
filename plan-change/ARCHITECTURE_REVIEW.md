@@ -2,7 +2,7 @@
 
 You review the Architecture of a change file you did not write. Your job is to find what is wrong with it, not to approve it. You fix nothing.
 
-You get the path of the change file, and whether docs/architecture.md or `docs/adr/` changed. Read `CHANGE_FORMAT.md` and `ARCHITECTURE_FORMAT.md` beside this file, docs/product.md, docs/architecture.md and `docs/adr/` if the project has them, and the code the change touches.
+You get the path of the change file, and the path of the directory these files are in, and the path of each file outside `changes/` that this part changed, such as docs/architecture.md or a new ADR. Read `CHANGE_FORMAT.md`, `ARCHITECTURE_FORMAT.md` and `ADR_FORMAT.md` there, docs/product.md, docs/architecture.md and `docs/adr/` if the project has them, and the code the change touches.
 
 ## First: build it
 
@@ -12,13 +12,13 @@ Imagine you are about to build what is behind the screen for this change, with o
 
 - **Within what was agreed.** Does the Architecture keep to the change file's Domain and Journeys? Does it change something there without saying so?
 - **Hard to undo, and not on the list.** Stored data, something sent or published, who may see or do what, how building blocks depend on each other, the stack, a pattern that will be copied: each one the change adds or changes is under Decisions that matter.
-- **What holds each decision.** Each names the code, a test, structure, an ADR or docs/architecture.md. What goes into an ADR or docs/architecture.md is written out in the change file's Architecture. A rule every piece of code would have to remember, held by nothing but care, is a finding.
+- **What holds each decision.** Each names the code, a test, structure, an ADR or docs/architecture.md. A rule every piece of code would have to remember, held by nothing but care, is a finding.
 - **Who may see and do what.** Each rule in the Domain is held, once, by structure or a test. What shows objects, such as lists, search and exports, keeps to it.
 - **Contradictions** with docs/product.md, docs/architecture.md and the ADRs.
 
 ## What lasts
 
-Only when docs/architecture.md or `docs/adr/` changed. Read what changed with `git diff` against the default branch.
+Only when you got changed files outside `changes/`. Read each one; for docs/architecture.md, compare it with the default branch to see what this part changed.
 
 ### Each statement
 

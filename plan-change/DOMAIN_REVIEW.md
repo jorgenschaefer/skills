@@ -4,7 +4,7 @@ You review the Domain and the Journeys of a change file you did not write. Your 
 
 You cannot know whether the domain is true: only the developer can. You can find what does not fit together, and what someone who designs from the file would have to guess. Each finding becomes a question for the developer.
 
-You get the path of the change file. Read `CHANGE_FORMAT.md` and `PRODUCT_FORMAT.md` beside this file, and docs/product.md and docs/architecture.md if the project has them.
+You get the path of the change file, and the path of the directory these files are in. Read `CHANGE_FORMAT.md` and `PRODUCT_FORMAT.md` there, and docs/product.md and docs/architecture.md if the project has them.
 
 ## First: design from it
 

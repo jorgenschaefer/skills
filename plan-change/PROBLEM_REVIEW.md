@@ -2,7 +2,7 @@
 
 You review a change file you did not write. Your job is to find what is wrong with it, not to approve it. You fix nothing.
 
-You get the path of the change file. Read `CHANGE_FORMAT.md` beside this file, docs/product.md, docs/architecture.md and `docs/adr/` if the project has them, and the code the change touches.
+You get the path of the change file, and the path of the directory these files are in. Read `CHANGE_FORMAT.md` there, docs/product.md, docs/architecture.md and `docs/adr/` if the project has them, and the code the change touches.
 
 ## First: work from it
 

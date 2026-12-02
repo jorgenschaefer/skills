@@ -25,7 +25,7 @@ The format of the change file is in `CHANGE_FORMAT.md`.
 Two rules hold for every part:
 
 - **A section is done when the developer has confirmed it, not when it is written.** A finding about content from a review is always put to the developer as a question, never written in as settled.
-- **One part at a time, in this order.** The domain rests on the approach, the architecture on the domain, and the UI on all of them. When a later part shows that an earlier one is wrong, go back to it, say so, and settle it again with the developer.
+- **One part at a time, in this order.** The domain rests on the approach, the architecture on the domain, and the UI on all of them. When a later part shows that an earlier one is wrong, go back to it, say so, and end it again: review, stop, commit.
 
 Match the depth to the request. In a clear, small change each part is a line or a few.
 
@@ -35,13 +35,13 @@ Read docs/product.md, docs/architecture.md and `docs/adr/`, if the project has t
 
 If you are on the default branch, start with the problem. Create a branch from the default branch, named after the change file's slug, before you write the change file.
 
-If you are on another branch, look in `changes/` for a change file. If the request is about that change, continue in it: at the part the request is about, or else at the first part that is not committed yet. Text of a part that is written but not committed is a draft: start the part from it, and confirm it at the stop. If the request is about something else, ask the developer whether it belongs on this branch, or on the backlog. Never write a second change file on a branch.
+If you are on another branch, look in `changes/` for a change file. If there is one and the request is about that change, continue in it: at the part the request is about, or else at the first part that is not committed yet. Text of a part that is written but not committed is a draft: start the part from it, and confirm it at the stop. If there is none, or the request is about something else, ask the developer whether it belongs on this branch, or on the backlog. Never write a second change file on a branch.
 
 ## Each part ends the same way
 
 1. **Write** the part's sections into the change file, and, in the architecture and UI parts, what lasts into docs/architecture.md and `docs/adr/`.
-2. **Have them reviewed in a fresh context**: start a subagent with the text of the part's review file as its prompt: `PROBLEM_REVIEW.md`, `DOMAIN_REVIEW.md`, `ARCHITECTURE_REVIEW.md` or `UI_REVIEW.md`. Give it the path of the change file, the path of this skill's directory, where the files it names are, and whether docs/architecture.md or `docs/adr/` changed. Don't give it this conversation or your view of the change: it is there to see what a reader sees. Fix what is only form yourself. Keep each finding about content for the stop.
-3. **Stop.** Tell the developer what the part settled, as a claim they can object to: the part's file says what goes into it. Then put each finding of the review to them, with what you recommend. Write what they correct into the change file.
+2. **Have them reviewed in a fresh context**: start a subagent with the text of the part's review file as its prompt: `PROBLEM_REVIEW.md`, `DOMAIN_REVIEW.md`, `ARCHITECTURE_REVIEW.md` or `UI_REVIEW.md`. Give it the path of the change file, the path of this skill's directory, where the files it names are, and the path of each file outside `changes/` that the part changed, such as docs/architecture.md or a new ADR. Don't give it this conversation or your view of the change: it is there to see what a reader sees. Fix what is only form yourself. Keep each finding about content for the stop.
+3. **Stop.** Tell the developer what the part settled, as a claim they can object to: the part's file says what goes into it. Then put each finding of the review to them, with what you recommend. Write what they correct where it belongs: the change file, docs/architecture.md or the ADR.
 4. **Commit** the change file, the mock-ups, and docs/architecture.md and `docs/adr/` if the part changed them, on the change's branch, once the developer confirms. So the branch holds only confirmed parts, and a later session knows where to continue. Then go on to the next part.
 
 **Question what the developer says, in every part.** It may not be thought through. When something they say adds complexity or makes the task harder than it needs to be, say so, name the simpler way, and ask whether they meant it. Ask once; then the developer decides.

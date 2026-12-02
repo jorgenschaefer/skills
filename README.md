@@ -48,7 +48,7 @@ that is not there, and what `sync.sh` does.
 - **`backlog`**: add to, extend or pick from the project's backlog in `changes/backlog/`.
 - **`build-change`**: build a change from its change file, check it with a fresh review and a
   user stand-in, fix what they find, and report only what needs the developer. **Typed**:
-  start it with `/build-change` in a fresh session once the change is designed.
+  start it with `/build-change` in a fresh session once the change is planned.
 - **`git-commit-message`**: write a commit message that follows the repository's conventions.
 - **`human-review`**: write a local HTML page that shows the developer only what in a change
   they should look at themselves: what it seems to do, what is hard to undo or surprising, and

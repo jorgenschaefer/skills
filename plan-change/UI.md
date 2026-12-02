@@ -19,7 +19,7 @@ A change with no screens, or one that changes none, needs one line.
 - **Pages**: which there are, and what is on each. Reuse a screen that already does something like it before you design a new one.
 - **The design system**: components, type, colours and spacing. In an existing app, use the one it has.
 
-Show options as clickable mock-ups, not ASCII, and put them in the real page, with everything already on it: whether an option fits often depends on what is next to it.
+Show options as clickable mock-ups, not ASCII, and put them in the real page, with everything already on it: whether an option fits often depends on what is next to it. In a new project, put them in a page of the first journey, with what that page will hold.
 
 When the UI needs something the architecture did not design, such as a draft that is stored, go back to the architecture part and say so.
 
