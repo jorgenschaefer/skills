@@ -78,6 +78,6 @@ that is not there, and what `sync.sh` does.
 - **`review-change`**: review code in a fresh context and find what is wrong with it: bugs, ways
   someone can see or do more than they should, and code that makes future changes hard.
 - **`try-change`**: use a change on the running software as a real user would, in a fresh
-  context, and report what a user would trip over.
+  context, look at what it shows, and report what a user would trip over or could not read.
 - **`upgrade-dependencies`**: upgrade npm dependencies one step at a time, green after each.
   **Typed**: it only runs when you type `/upgrade-dependencies`.

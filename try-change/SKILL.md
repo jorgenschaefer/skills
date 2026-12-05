@@ -1,6 +1,6 @@
 ---
 name: try-change
-description: Use a change on the running software as a real user would, in a fresh context - does it solve the user's problem, is it easy to use, and what happens when things fail - and report what a user would trip over. Use on "try this as a user", "use the app and see if it works", and whenever another skill asks for a user stand-in.
+description: Use a change on the running software as a real user would, in a fresh context - does it solve the user's problem, is it easy to use, and is it easy to read - and report what a user would trip over. Use on "try this as a user", "use the app and see if it works", and whenever another skill asks for a user stand-in.
 context: fork
 background: false
 ---
@@ -25,10 +25,15 @@ If you cannot start it, say so and stop. Don't fall back to reading the code.
 
 ## Use it
 
-1. **Solve the problem from the change file**, with its real example, from start to finish, by each journey that is new or changed. Does the change solve it? Would the user get there without thinking about how?
-2. **Then what happens when things fail**, where the change touches them. `## Look out for` says where to start.
+This is a short look, not a test suite. The project's tests check that things work. You check what they cannot: whether a person gets through and can read what they see. Go through each journey once, and take one screenshot of each screen.
 
-Try the change, not the version before it. Don't start the old version to compare. If you can't tell whether a problem is new, report it and say so. Stop when you have tried what the change touches.
+List the end-to-end tests by their names, such as with `npx playwright test --list`. Don't read their code. Where a test covers a journey, go through it only to see its screens, and don't check again what the test checks.
+
+1. **Solve the problem from the change file**, with its real example, from start to finish, by each journey that is new or changed. Does the change solve it? Would the user get there without thinking about how?
+2. **Look at each screen the change touches**, at the screen size the user has. Take a screenshot and look at it. Is the text large enough to read there? Is there enough space between things, and are buttons large enough to hit? Is the contrast high enough? Is anything cut off or on top of something else? Measure where you are unsure, such as the colours and sizes the browser reports.
+3. **Try one failure**, the one the user is most likely to meet in this change, if no test does it. `## Look out for` says where to look.
+
+Try the change, not the version before it. Don't start the old version to compare. If you can't tell whether a problem is new, report it and say so.
 
 Watch above all for what the user would lose: what they entered, their time, or their trust that the software did what it showed.
 

@@ -47,9 +47,11 @@ else is the agent's.
    Then two checks, each in a fresh context. A reviewer (`/review-change`)
    tries to find what is wrong with the diff, and lists the decisions made
    during the build that are hard to undo and not in the change file. A
-   user stand-in (`/try-change`) uses the change on the running software
-   as a real user would. The builder fixes what the two found, then runs
-   both once more and fixes what they find then.
+   user stand-in (`/try-change`) takes a short look at the change on the
+   running software, as a real user would: can they get through, and can
+   they read what they see. The builder fixes what the two found, then runs
+   the review once more, and the stand-in only on screens the fixes
+   changed, and fixes what they find then.
 
    The builder reports only what is hard to undo and what is still open.
    What the developer settles goes into the change file, with what holds
