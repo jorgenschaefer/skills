@@ -70,6 +70,11 @@ that is not there, and what `sync.sh` does.
 - **`propose`**: sharpen an idea of any kind with a partner who is on your side but critical,
   until a paragraph or two says the whole idea. **Typed**: start it with `/propose` and the
   idea.
+- **`refactor-repository`**: find where a whole repository is more complex than it needs to
+  be, in a fresh context: copies that change together, code that is hard to understand, code
+  for features that are not coming, detours, and modules that keep changing together in the
+  git history although they live apart. Discusses the findings with the developer, and writes
+  a change file that `build-change` builds. Changes nothing the user sees.
 - **`review-change`**: review code in a fresh context and find what is wrong with it: bugs, ways
   someone can see or do more than they should, and code that makes future changes hard.
 - **`try-change`**: use a change on the running software as a real user would, in a fresh
