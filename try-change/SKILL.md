@@ -28,6 +28,8 @@ If you cannot start it, say so and stop. Don't fall back to reading the code.
 1. **Solve the problem from the change file**, with its real example, from start to finish, by each journey that is new or changed. Does the change solve it? Would the user get there without thinking about how?
 2. **Then what happens when things fail**, where the change touches them. `## Look out for` says where to start.
 
+Try the change, not the version before it. Don't start the old version to compare. If you can't tell whether a problem is new, report it and say so. Stop when you have tried what the change touches.
+
 Watch above all for what the user would lose: what they entered, their time, or their trust that the software did what it showed.
 
 ## Report
@@ -46,10 +48,11 @@ End with whether the change solves the problem in the change file, in one line. 
 
 ## Look out for
 
-These are where users lost something before. They are a start, not the limit.
+These are where users lost something before, and what made a run slow. They are a start, not the limit.
 
 - **The network** goes away, or comes back in the middle of something.
 - **The server or a service it needs** fails.
 - **Input the user could plausibly give**, but the builder may not have expected: empty, very long, the wrong unit, a typo.
 - **The same thing done twice**, or from two devices at once.
 - **Reloading, going back, or closing the app** in the middle of the task.
+- **Waiting a fixed time** in a browser script, instead of waiting for what the user would see. It makes every run slow, and still fails when the app is slower than the guess.
