@@ -41,6 +41,6 @@ Use a graph only where it shows one item more clearly than text. Examples are th
 
 Write one HTML file outside the repository, in the system's temporary directory, named after the repository and the branch. Don't commit it. Link each file and line as `vscode://file/<absolute path>:<line>`, so a click opens it in the editor. Draw graphs with inline SVG, or with Mermaid loaded from a CDN at a fixed version.
 
-If the page has a graph, take a screenshot of it in a headless browser and look at it. Redraw any graph whose lines cross or whose text is too small to read. Make sure each caption describes what the graph really shows.
+If the page has a graph, take a screenshot of it in a headless browser of your own, such as Playwright, and look at it. Never use the developer's Chrome: it holds their logins, downloads and tabs. Redraw any graph whose lines cross or whose text is too small to read. Make sure each caption describes what the graph really shows.
 
 Then tell the developer the path to the page, and nothing else: the page is the report.
