@@ -14,8 +14,8 @@ else is the agent's.
 2. **Plan** (`plan-change` skill). Fill in the change file with the
    developer, one part at a time, each in its own way:
    - **The problem.** Find the real problem behind the request. Propose
-     at least three rough approaches, the simplest first, and agree on
-     one. Write down what was found, each as "this, not that", such as
+     at least three rough approaches, the simplest first. Recommend the
+     simplest, or say what it lacks. Agree on one. Write down what was found, each as "this, not that", such as
      "Orte are global, not per Lage" or "on a phone outdoors, not at a
      desk".
    - **The domain.** Settle what the change adds to the domain or changes
@@ -28,7 +28,7 @@ else is the agent's.
      change: the data, what is sent to other systems, how access is held,
      the building blocks, and the architecture they are built towards.
      Ask the developer where there is a real choice, with options and a
-     recommendation. Where there is only one sensible option, tell them in
+     recommendation: the simplest, unless it lacks something. Where there is only one sensible option, tell them in
      one line. Make every other decision without mentioning it. What still
      holds after the change goes into `docs/architecture.md` and
      `docs/adr/`, and the rest into the change file.
