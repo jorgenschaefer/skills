@@ -32,7 +32,7 @@ Go through the findings in this order, because the earlier ones change the later
 3. **Findings that are costly to undo**: stored data, a stricter rule in the database, something sent to other systems. `DECISIONS.md` says what is costly to undo. Where it says "the architecture part", read "this skill".
 4. **Everything else**, as one list.
 
-For the first three, ask about one finding at a time, as `DECISIONS.md` says: the finding, what it costs to undo, the options, simplest first, and what you recommend. For a boundary, the options are where the code could live and what each would cost to move again later.
+For the first three, ask about one finding at a time, as `DECISIONS.md` says: the finding, what it costs to undo, the options, starting with the simplest one that solves the problem, and what you recommend. For a boundary, the options are where the code could live and what each would cost to move again later.
 
 For the rest, tell, don't ask. Give the list, one line each, with what you would do: build it now, put it on the backlog, or drop it. The developer objects where they disagree.
 

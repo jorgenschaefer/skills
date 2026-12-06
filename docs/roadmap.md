@@ -223,6 +223,12 @@ longer add that a dependency is often simpler. The project's `CLAUDE.md`
 banned dependencies at the time, and the session cannot show whether that
 or the skill pushed the agent. The cases of too much scope stay open.
 
+The developer saw it again in later runs. `plan-change` and
+`refactor-repository` now make the first option the simplest one that solves
+the problem, even if the agent would not pick it. They recommend that one,
+and when they recommend another, they say what the simplest lacks. No test
+run has checked this yet.
+
 ### 22. The builder defends its own decisions
 
 `build-change/SKILL.md:38` asks for "what you recommend" on decisions the
