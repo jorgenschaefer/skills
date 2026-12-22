@@ -1,43 +1,47 @@
 # Jorgen's agent skills
 
-Custom [agent skills](https://skills.sh) for Claude Code and other AI agents.
+**A way to build software with AI agents in which the developer makes the decisions that matter.**
 
-## Install all skills
+These are skills for [Claude Code](https://claude.com/claude-code) and other AI agents. Together they
+take a change from the first idea to the finished, tested result.
+
+AI agents write code fast. So the bottleneck is now the developer's attention: nobody can check
+everything an agent does. These skills spend that attention on decisions that are hard to undo, and
+leave the rest to the agent.
+
+## How a change is made
+
+| Step | What the agent does | What the developer does |
+| --- | --- | --- |
+| **Plan** (`plan-change`) | Looks for the real problem, asks about the domain, and proposes an architecture and clickable mock-ups | Confirms each part |
+| **Build** (`build-change`) | Writes the code and the tests in a fresh session. One agent then reviews the code, another uses the app like a real user, and the problems they find are fixed | Decides what is hard to undo |
+| **Try** (`human-review`) | Shows on one page what is risky or surprising in the change | Tries the change |
+| **Accept** (`accept-change`) | Checks the last fixes and updates the documentation | Merges the branch |
+
+## The ideas behind it
+
+- **Only decisions that matter go to the developer.** What matters is harm that is hard to undo, such
+  as lost data or leaked information.
+- **Fresh eyes check the work.** The reviewer does not know how the author was thinking. So it sees
+  mistakes that the author cannot see.
+- **An agent tries the software first.** It uses the app like a real user before the developer spends
+  time on it.
+- **The skills change because of evidence.** When a run goes wrong, I write down what happened and
+  improve the skill. One example is
+  [a test run that took far too long](docs/evidence/2026-12-05-eule-try-change.md).
+
+[The manifesto](docs/manifesto.md) explains the ideas, and [the workflow](docs/workflow.md) describes
+every step.
+
+I use these skills in my own projects. A public example is
+[einsatz](https://github.com/jorgenschaefer/einsatz), an app for managing medical service operations.
+
+## Install
 
 ```bash
-npx skills add jorgenschaefer/skills
+npx skills add jorgenschaefer/skills                # all skills
+npx skills add jorgenschaefer/skills@<skill-name>   # one skill
 ```
-
-## Install a specific skill
-
-```bash
-npx skills add jorgenschaefer/skills@<skill-name>
-```
-
-## How it works
-
-`docs/manifesto.md` says what good software with coding agents needs: the ideas behind these
-skills, without saying how to carry them out. `docs/workflow.md` says how a developer makes a
-change with these skills, in a new or an existing project, and what each skill is for. `docs/evidence/` holds one file
-per test run: what was observed, and where in the session logs to look. Skills change because of
-what is in there. `docs/reference/` holds outside material, such as a summary of Anthropic's
-AI-native SDLC playbook.
-
-A skill installs alone and cannot read a sibling's directory, so a file two skills need is
-copied into each.
-
-### The sync
-
-`./sync.sh` links every directory here that holds a `SKILL.md` into `~/.claude/skills`, so
-editing a skill in this repository is editing the one a session reads. Then it removes the
-links that no longer resolve, because a renamed skill leaves one behind, and a dangling link
-fails silently: the agent reads nothing and carries on. It only ever removes symlinks. The real
-directories in there are skills from elsewhere, and this is not their owner.
-
-### The tests
-
-`./test.sh` checks that every script passes `shellcheck`, that no skill points at something
-that is not there, and what `sync.sh` does.
 
 ## Available skills
 
@@ -81,3 +85,29 @@ that is not there, and what `sync.sh` does.
   context, look at what it shows, and report what a user would trip over or could not read.
 - **`upgrade-dependencies`**: upgrade npm dependencies one step at a time, green after each.
   **Typed**: it only runs when you type `/upgrade-dependencies`.
+
+## Working on this repository
+
+`docs/evidence/` holds one file per test run: what was observed, and where in the session logs to
+look. `docs/reference/` holds outside material, such as a summary of Anthropic's AI-native SDLC
+playbook.
+
+A skill installs alone and cannot read a sibling's directory, so a file two skills need is
+copied into each.
+
+### The sync
+
+`./sync.sh` links every directory here that holds a `SKILL.md` into `~/.claude/skills`, so
+editing a skill in this repository is editing the one a session reads. Then it removes the
+links that no longer resolve, because a renamed skill leaves one behind, and a dangling link
+fails silently: the agent reads nothing and carries on. It only ever removes symlinks. The real
+directories in there are skills from elsewhere, and this is not their owner.
+
+### The tests
+
+`./test.sh` checks that every script passes `shellcheck`, that no skill points at something
+that is not there, and what `sync.sh` does.
+
+## License
+
+[MIT](LICENSE)
